@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   NKXUS | Twitter GIF Downloader
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root {
+      --tg-text: #303136;
+      --tg-paragraph: #5f626b;
+      --tg-red: #ff523e;
+      --tg-red-dark: #e84331;
+      --tg-cyan: #d9f9fc;
+      --tg-cyan-strong: #8de4ec;
+      --tg-purple: #c5a0ff;
+      --tg-purple-light: #eee9ff;
+      --tg-yellow: #ffcc55;
+      --tg-yellow-light: #fff3d3;
+      --tg-border: #e5e8ec;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: #ffffff;
+      color: var(--tg-text);
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .tg-main {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .tg-container {
+      width: min(1450px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .tg-section {
+      padding: 88px 0;
+    }
+
+    .tg-main h1,
+    .tg-main h2,
+    .tg-main h3,
+    .tg-main p {
+      margin-top: 0;
+    }
+
+    .tg-main p {
+      color: var(--tg-paragraph);
+      font-size: 19px;
+      line-height: 1.65;
+    }
+
+    /* HERO */
+
+    .tg-hero {
+      min-height: 850px;
+      padding: 82px 0 66px;
+      border-top: 1px solid #eeeeee;
+      text-align: center;
+    }
+
+    .tg-hero h1 {
+      margin-bottom: 24px;
+      font-size: clamp(42px, 4.3vw, 72px);
+      font-weight: 800;
+      line-height: 1.12;
+    }
+
+    .tg-hero-description {
+      max-width: 1110px;
+      margin: 0 auto;
+      font-size: 24px !important;
+      line-height: 1.55 !important;
+    }
+
+    .tg-downloader-wrapper {
+      width: min(790px, 100%);
+      margin: 112px auto 0;
+    }
+
+    .tg-public-message {
+      width: 86%;
+      margin: 0 auto;
+      padding: 14px 20px 27px;
+      border-radius: 18px 18px 0 0;
+      background: var(--tg-cyan);
+      color: #55727b;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .tg-download-card {
+      position: relative;
+      z-index: 2;
+      margin-top: -12px;
+      padding: 56px 72px 62px;
+      border: 1px solid #e7e7e7;
+      border-radius: 42px;
+      background: #ffffff;
+      box-shadow: 0 16px 40px rgba(30, 40, 55, 0.06);
+      text-align: left;
+    }
+
+    .tg-download-card label {
+      display: block;
+      margin-bottom: 11px;
+      color: #3b3d43;
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .tg-download-row {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 24px;
+    }
+
+    .tg-download-row input {
+      width: 100%;
+      height: 68px;
+      padding: 0 22px;
+      border: 1px solid #d8dce3;
+      border-radius: 10px;
+      outline: none;
+      background: #ffffff;
+      color: #34353a;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.25s ease;
+    }
+
+    .tg-download-row input::placeholder {
+      color: #b6bac4;
+    }
+
+    .tg-download-row input:focus {
+      border-color: var(--tg-red);
+      box-shadow: 0 0 0 4px rgba(255, 82, 62, 0.12);
+    }
+
+    .tg-download-row button {
+      height: 68px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--tg-red);
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .tg-download-row button:hover {
+      background: var(--tg-red-dark);
+      box-shadow: 0 10px 25px rgba(255, 82, 62, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .tg-form-message {
+      min-height: 21px;
+      margin: 14px 0 0 !important;
+      font-size: 14px !important;
+      line-height: 1.4 !important;
+    }
+
+    .tg-form-message.error {
+      color: #dc3545;
+    }
+
+    .tg-form-message.success {
+      color: #159957;
+    }
+
+    .tg-recaptcha {
+      margin: 32px 0 0 !important;
+      color: #8790a4 !important;
+      font-size: 14px !important;
+    }
+
+    /* COMMON HEADINGS */
+
+    .tg-centered-heading {
+      max-width: 1370px;
+      margin: 0 auto 62px;
+      text-align: center;
+    }
+
+    .tg-centered-heading h2 {
+      margin-bottom: 25px;
+      font-size: clamp(38px, 4vw, 64px);
+      font-weight: 800;
+      line-height: 1.18;
+    }
+
+    .tg-centered-heading p {
+      max-width: 1280px;
+      margin: 0 auto;
+      font-size: 22px;
+      line-height: 1.65;
+    }
+
+    .tg-small-heading {
+      max-width: 950px;
+    }
+
+    .tg-small-heading h2 {
+      font-size: clamp(34px, 3.2vw, 50px);
+    }
+
+    .tg-small-heading p {
+      font-size: 16px;
+    }
+
+    .tg-left-heading {
+      margin-bottom: 52px;
+      font-size: clamp(48px, 5vw, 77px);
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .tg-wide-paragraph {
+      max-width: 1400px;
+      margin: 52px auto !important;
+      text-align: center;
+    }
+
+    /* INFO CARDS */
+
+    .tg-information-card {
+      display: grid;
+      grid-template-columns: 130px 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      padding: 50px 65px;
+      border: 1px solid var(--tg-border);
+      border-radius: 32px;
+      background: #ffffff;
+    }
+
+    .tg-information-card p {
+      margin-bottom: 0;
+    }
+
+    .tg-types-card {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* CHARACTER ICONS */
+
+    .tg-character {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+    }
+
+    .tg-character::before {
+      position: absolute;
+      bottom: 0;
+      width: 62%;
+      height: 72%;
+      border-radius: 45px 45px 18px 18px;
+      content: "";
+    }
+
+    .tg-purple-character {
+      background: var(--tg-purple-light);
+    }
+
+    .tg-purple-character::before {
+      background: var(--tg-purple);
+    }
+
+    .tg-yellow-character {
+      background: var(--tg-yellow-light);
+    }
+
+    .tg-yellow-character::before {
+      background: var(--tg-yellow);
+    }
+
+    .tg-blue-character {
+      background: #cef8fc;
+    }
+
+    .tg-blue-character::before {
+      background: var(--tg-cyan-strong);
+    }
+
+    .tg-character-face {
+      position: relative;
+      z-index: 2;
+      margin-top: 15px;
+      color: #6649ad;
+      font-size: 31px;
+      transform: rotate(180deg);
+    }
+
+    .tg-yellow-character .tg-character-face {
+      color: #9f7620;
+    }
+
+    .tg-blue-character .tg-character-face {
+      color: #277f89;
+    }
+
+    .tg-crown {
+      position: absolute;
+      z-index: 3;
+      top: 4px;
+      color: #ffb822;
+      font-size: 27px;
+    }
+
+    /* SPLIT LAYOUTS */
+
+    .tg-benefits-section {
+      padding-top: 40px;
+    }
+
+    .tg-split-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 85px;
+      align-items: center;
+      min-height: 700px;
+    }
+
+    .tg-split-layout + .tg-split-layout {
+      margin-top: 80px;
+    }
+
+    .tg-split-content {
+      max-width: 650px;
+    }
+
+    .tg-split-content > p {
+      margin-bottom: 44px;
+    }
+
+    .tg-icon-paragraph {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .tg-icon-paragraph p {
+      margin-bottom: 0;
+      font-size: 18px;
+    }
+
+    .tg-reverse-layout {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .tg-account-layout {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    .tg-compact-icon-paragraph {
+      grid-template-columns: 90px 1fr;
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .tg-compact-icon-paragraph .tg-character {
+      width: 78px;
+      height: 78px;
+    }
+
+    .tg-compact-icon-paragraph p {
+      font-size: 15px;
+    }
+
+    /* PHONE ILLUSTRATION */
+
+    .tg-illustration-area {
+      display: flex;
+      justify-content: center;
+    }
+
+    .tg-phone-illustration {
+      position: relative;
+      width: 670px;
+      max-width: 100%;
+      height: 620px;
+    }
+
+    .tg-phone-circle {
+      position: absolute;
+      top: 95px;
+      left: 50%;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: #ccfafb;
+      transform: translateX(-50%);
+    }
+
+    .tg-phone {
+      position: absolute;
+      top: 125px;
+      left: 50%;
+      width: 245px;
+      height: 440px;
+      border: 20px solid #a9f0f5;
+      border-radius: 34px;
+      background: #ffffff;
+      transform: translateX(-50%);
+    }
+
+    .tg-phone::before {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 75px;
+      height: 15px;
+      border-radius: 0 0 12px 12px;
+      background: #a9f0f5;
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    .tg-phone-person {
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      width: 150px;
+      height: 180px;
+      padding-top: 20px;
+      border-radius: 80px 80px 15px 15px;
+      background: #98e8ee;
+      color: #49aeb9;
+      font-size: 45px;
+      transform: translateX(-50%) rotate(180deg);
+    }
+
+    .tg-heart-bubble {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 67px;
+      height: 58px;
+      border: 2px solid #55ced8;
+      border-radius: 16px;
+      background: #ffffff;
+      color: var(--tg-red);
+      font-size: 31px;
+    }
+
+    .tg-heart-1 { top: 40px; left: 125px; }
+    .tg-heart-2 { top: 65px; right: 80px; }
+    .tg-heart-3 { top: 250px; right: 12px; }
+    .tg-heart-4 { right: 70px; bottom: 80px; }
+    .tg-heart-5 { bottom: 115px; left: 45px; }
+    .tg-heart-6 { top: 290px; left: 25px; }
+
+    /* LARGE CHARACTER */
+
+    .tg-large-character {
+      position: relative;
+      min-height: 580px;
+    }
+
+    .tg-large-circle {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: #e9e7ff;
+      transform: translateX(-50%);
+    }
+
+    .tg-large-person {
+      position: absolute;
+      top: 220px;
+      left: 50%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      width: 270px;
+      height: 295px;
+      padding-top: 22px;
+      border-radius: 150px 150px 35px 35px;
+      background: var(--tg-purple);
+      color: #6445af;
+      font-size: 75px;
+      transform: translateX(-50%) rotate(180deg);
+    }
+
+    .tg-decoration {
+      position: absolute;
+      color: var(--tg-red);
+      font-size: 64px;
+    }
+
+    .tg-decoration-one { top: 60px; left: 20%; }
+    .tg-decoration-two { top: 150px; right: 18%; }
+    .tg-decoration-three { top: 260px; left: 12%; }
+
+    /* NET ILLUSTRATION */
+
+    .tg-net-illustration {
+      position: relative;
+      min-height: 580px;
+    }
+
+    .tg-net-circle {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: #d5fafc;
+      transform: translateX(-50%);
+    }
+
+    .tg-net-person {
+      position: absolute;
+      top: 175px;
+      left: 50%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      width: 200px;
+      height: 285px;
+      padding-top: 25px;
+      border-radius: 110px 110px 30px 30px;
+      background: #94e3eb;
+      color: #49aeb9;
+      font-size: 60px;
+      transform: translateX(-50%) rotate(180deg);
+    }
+
+    .tg-net-handle {
+      position: absolute;
+      top: 85px;
+      left: 51%;
+      width: 9px;
+      height: 340px;
+      border-radius: 10px;
+      background: #4caab6;
+      transform: rotate(-18deg);
+    }
+
+    .tg-net-head {
+      position: absolute;
+      top: 54px;
+      left: 44%;
+      width: 250px;
+      height: 95px;
+      border: 8px solid #4caab6;
+      border-radius: 50%;
+      transform: rotate(8deg);
+    }
+
+    .tg-floating-heart {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--tg-red);
+      color: #ffffff;
+    }
+
+    .tg-floating-heart-one {
+      top: 70px;
+      left: 20%;
+      width: 95px;
+      height: 95px;
+      font-size: 42px;
+    }
+
+    .tg-floating-heart-two {
+      top: 135px;
+      left: 33%;
+      width: 62px;
+      height: 62px;
+      font-size: 28px;
+    }
+
+    /* REASONS */
+
+    .tg-reason-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 95px 125px;
+      align-items: center;
+      max-width: 1150px;
+      margin: 75px auto 0;
+    }
+
+    .tg-reason-text p {
+      font-size: 16px;
+    }
+
+    .tg-reason-illustration {
+      position: relative;
+      min-height: 350px;
+    }
+
+    .tg-two-people {
+      position: relative;
+      width: 100%;
+      height: 340px;
+    }
+
+    .tg-person-circle {
+      position: absolute;
+      top: 95px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: var(--tg-purple);
+      color: #6649ad;
+      font-size: 45px;
+      transform: rotate(180deg);
+    }
+
+    .tg-person-one { left: 25%; }
+
+    .tg-person-two {
+      right: 20%;
+      width: 185px;
+      height: 185px;
+    }
+
+    .tg-reason-heart {
+      position: absolute;
+      top: 50px;
+      left: 49%;
+      color: var(--tg-red);
+      font-size: 58px;
+    }
+
+    .tg-magnet-illustration {
+      position: relative;
+      height: 350px;
+    }
+
+    .tg-magnet-circle {
+      position: absolute;
+      top: 35px;
+      left: 50%;
+      width: 245px;
+      height: 245px;
+      border-radius: 50%;
+      background: #d6fafc;
+      transform: translateX(-50%);
+    }
+
+    .tg-magnet {
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      color: var(--tg-red);
+      font-size: 180px;
+      font-weight: 800;
+      transform: translateX(-50%);
+    }
+
+    .tg-magnet-heart {
+      position: absolute;
+      color: var(--tg-red);
+      font-size: 36px;
+    }
+
+    .tg-magnet-heart-one { top: 80px; right: 20%; }
+    .tg-magnet-heart-two { top: 140px; right: 12%; }
+    .tg-magnet-heart-three { top: 200px; right: 18%; }
+
+    .tg-star-illustration {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 350px;
+    }
+
+    .tg-large-star {
+      color: #fff0c6;
+      font-size: 330px;
+      line-height: 1;
+    }
+
+    .tg-star-face {
+      position: absolute;
+      color: #b8841e;
+      font-size: 70px;
+      transform: rotate(180deg);
+    }
+
+    .tg-final-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+      max-width: 1150px;
+      margin: 120px auto 0;
+    }
+
+    .tg-final-row > div > p {
+      font-size: 16px;
+    }
+
+    /* STEPS */
+
+    .tg-how-section {
+      border-top: 1px solid #eeeeee;
+    }
+
+    .tg-step-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      max-width: 850px;
+      margin: 55px auto 0;
+    }
+
+    .tg-step-card {
+      position: relative;
+      min-height: 290px;
+      padding: 28px 26px 90px 48px;
+      overflow: hidden;
+      border-radius: 17px;
+    }
+
+    .tg-step-green {
+      background: #dcf8e9;
+      color: #00a651;
+    }
+
+    .tg-step-blue {
+      background: #c7f5fa;
+      color: #278ca0;
+    }
+
+    .tg-step-purple {
+      background: #ae70eb;
+      color: #ffffff;
+    }
+
+    .tg-step-number {
+      position: absolute;
+      top: 19px;
+      left: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #34404b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tg-step-card h3 {
+      margin-bottom: 18px;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .tg-step-card p {
+      margin-bottom: 0;
+      color: inherit;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .tg-step-icon {
+      position: absolute;
+      right: -10px;
+      bottom: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 65px;
+      height: 65px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 32px;
+    }
+
+    /* FAQ */
+
+    .tg-faq-section {
+      padding-bottom: 115px;
+      border-top: 1px solid #eeeeee;
+    }
+
+    .tg-faq-title {
+      margin-bottom: 75px;
+      font-size: clamp(36px, 4vw, 58px);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .tg-faq-wrapper {
+      position: relative;
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: 72px 32px 32px;
+      border-radius: 30px;
+      background: #d8f9fc;
+    }
+
+    .tg-faq-top-icon {
+      position: absolute;
+      top: -72px;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 165px;
+      height: 115px;
+      border-radius: 80px 80px 35px 35px;
+      background: #9ce8ef;
+      color: #ffffff;
+      font-size: 75px;
+      font-weight: 700;
+      transform: translateX(-50%);
+    }
+
+    .tg-faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .tg-faq-item {
+      overflow: hidden;
+      border-radius: 18px;
+      background: #ffffff;
+    }
+
+    .tg-faq-question {
+      display: grid;
+      grid-template-columns: 1fr 32px;
+      gap: 12px;
+      align-items: start;
+      width: 100%;
+      padding: 25px;
+      border: 0;
+      background: transparent;
+      color: #292b31;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: left;
+    }
+
+    .tg-faq-symbol {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: #e3fbfd;
+      color: #278ca0;
+      font-size: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .tg-faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .tg-faq-answer p {
+      margin: 0;
+      padding: 0 25px 25px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .tg-faq-item.open .tg-faq-answer {
+      max-height: 350px;
+    }
+
+    .tg-faq-item.open .tg-faq-symbol {
+      transform: rotate(45deg);
+    }
+
+    /* CART */
+
+    .tg-view-cart {
+      position: fixed;
+      z-index: 9999;
+      right: 55px;
+      bottom: 45px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      min-width: 180px;
+      padding: 6px 20px 6px 8px;
+      border-radius: 40px;
+      background: #000000;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .tg-cart-count {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 47px;
+      height: 32px;
+      border-radius: 30px;
+      background: #ff4d2f;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1100px) {
+      .tg-section {
+        padding: 74px 0;
+      }
+
+      .tg-information-card {
+        grid-template-columns: 100px 1fr 1fr;
+        gap: 30px;
+        padding: 42px 38px;
+      }
+
+      .tg-split-layout,
+      .tg-reverse-layout,
+      .tg-account-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 45px;
+      }
+
+      .tg-phone-illustration {
+        transform: scale(0.82);
+        transform-origin: center;
+      }
+
+      .tg-reason-grid {
+        gap: 70px 60px;
+      }
+
+    }
+
+    @media (max-width: 850px) {
+      .tg-container {
+        width: min(100% - 30px, 720px);
+      }
+
+      .tg-hero {
+        min-height: auto;
+        padding: 60px 0 70px;
+      }
+
+      .tg-hero-description {
+        font-size: 18px !important;
+      }
+
+      .tg-downloader-wrapper {
+        margin-top: 70px;
+      }
+
+      .tg-public-message {
+        width: 92%;
+        font-size: 13px;
+      }
+
+      .tg-download-card {
+        padding: 38px 25px 42px;
+        border-radius: 28px;
+      }
+
+      .tg-download-row {
+        grid-template-columns: 1fr;
+      }
+
+      .tg-centered-heading h2 {
+        font-size: 38px;
+      }
+
+      .tg-centered-heading p,
+      .tg-main p {
+        font-size: 17px;
+      }
+
+      .tg-information-card {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 35px 25px;
+        text-align: center;
+      }
+
+      .tg-character {
+        margin: 0 auto;
+      }
+
+      .tg-split-layout,
+      .tg-reverse-layout,
+      .tg-account-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .tg-split-content {
+        max-width: none;
+      }
+
+      .tg-left-heading {
+        font-size: 48px;
+      }
+
+      .tg-icon-paragraph {
+        grid-template-columns: 95px 1fr;
+        gap: 25px;
+        text-align: left;
+      }
+
+      .tg-phone-illustration {
+        height: 500px;
+        transform: scale(0.72);
+        transform-origin: top center;
+      }
+
+      .tg-large-character,
+      .tg-net-illustration {
+        min-height: 470px;
+        transform: scale(0.85);
+        transform-origin: center;
+      }
+
+      .tg-reason-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .tg-final-row {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .tg-step-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+      }
+
+      .tg-step-card {
+        min-height: 240px;
+      }
+
+      .tg-faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tg-view-cart {
+        right: 20px;
+        bottom: 20px;
+        min-width: 155px;
+      }
+    }
+
+    @media (max-width: 600px) {
+    }
+
+    @media (max-width: 520px) {
+      .tg-section {
+        padding: 60px 0;
+      }
+
+      .tg-hero h1 {
+        font-size: 40px;
+      }
+
+      .tg-hero-description {
+        font-size: 16px !important;
+      }
+
+      .tg-centered-heading h2,
+      .tg-small-heading h2 {
+        font-size: 32px;
+      }
+
+      .tg-left-heading {
+        font-size: 39px;
+      }
+
+      .tg-download-card {
+        padding: 32px 18px 36px;
+      }
+
+      .tg-download-row input,
+      .tg-download-row button {
+        height: 58px;
+        font-size: 15px;
+      }
+
+      .tg-icon-paragraph,
+      .tg-compact-icon-paragraph {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .tg-phone-illustration {
+        width: 650px;
+        margin-left: 50%;
+        transform: translateX(-50%) scale(0.56);
+        transform-origin: top center;
+      }
+
+      .tg-large-character,
+      .tg-net-illustration {
+        width: 620px;
+        margin-left: 50%;
+        transform: translateX(-50%) scale(0.62);
+        transform-origin: top center;
+      }
+
+      .tg-faq-wrapper {
+        padding: 65px 15px 18px;
+      }
+
+      .tg-faq-question {
+        padding: 20px;
+        font-size: 15px;
+      }
+
+      .tg-faq-answer p {
+        padding: 0 20px 22px;
+      }
+
+      .tg-view-cart {
+        min-width: 140px;
+        padding-right: 14px;
+        font-size: 12px;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <div id="header-placeholder">
+  </div>
+  <main class="tg-main">
+   <section class="tg-hero">
+    <div class="tg-container">
+     <h1>
+      Twitter GIF Downloader
+     </h1>
+     <p class="tg-hero-description">
+      This free tool from NKXUS lets you download and save any GIF you see
+          on Twitter directly to your phone, computer, or other device. You can
+          then insert it into your own posts or share it wherever you would like.
+     </p>
+     <div class="tg-downloader-wrapper">
+      <div class="tg-public-message">
+       The account you use our free service for must not be private.
+      </div>
+      <form class="tg-download-card" id="twitterGifForm">
+       <label for="twitterPostUrl">
+        Twitter post URL
+       </label>
+       <div class="tg-download-row">
+        <input id="twitterPostUrl" placeholder="https://twitter.com/username/status/..." required="" type="url"/>
+        <button type="submit">
+         Download
+        </button>
+       </div>
+       <p class="tg-form-message" id="twitterFormMessage">
+       </p>
+      </form>
+     </div>
+     <p class="tg-recaptcha">
+      This site is protected by reCAPTCHA and the Google Privacy Policy and
+          Terms of Service apply.
+     </p>
+    </div>
+   </section>
+   <section class="tg-section">
+    <div class="tg-container">
+     <div class="tg-centered-heading">
+      <h2>
+       What Is NKXUS&rsquo;s Free GIF Downloader?
+      </h2>
+      <p>
+       Twitter, now called &ldquo;X&rdquo; by many people, has been a popular social
+            media platform for years. It is the home of journalists, creators,
+            influencers and millions of regular users. However, most GIF content
+            cannot be saved directly from the platform.
+      </p>
+     </div>
+     <article class="tg-information-card">
+      <div class="tg-character tg-purple-character">
+       <span class="tg-character-face">
+        &ssmile;
+       </span>
+      </div>
+      <div>
+       <p>
+        The platform normally does not provide a direct option for saving
+              GIFs posted by other users. This can be frustrating because GIFs
+              are one of the easiest ways to respond to a video, comment or
+              opinion.
+       </p>
+      </div>
+      <div>
+       <p>
+        Our tool helps you save public Twitter GIFs for personal viewing
+              and enjoyment. Always respect the original creator&rsquo;s rights when
+              using downloaded content.
+       </p>
+      </div>
+     </article>
+     <p class="tg-wide-paragraph">
+      Just because Twitter does not let you save every GIF you see while
+          browsing your feed does not mean you should lose access to useful
+          content. NKXUS provides a simple tool that lets you enter the public
+          post URL and process the available GIF.
+     </p>
+     <article class="tg-information-card">
+      <div class="tg-character tg-yellow-character">
+       <span class="tg-crown">
+        ♛
+       </span>
+       <span class="tg-character-face">
+        &ssmile;
+       </span>
+      </div>
+      <div>
+       <p>
+        The NKXUS Twitter GIF downloader is one of the free social media
+              tools available on our website. You can use the tool whenever
+              required without purchasing a package.
+       </p>
+      </div>
+      <div>
+       <p>
+        You can create a collection of funny, meaningful or memorable GIFs
+              and reuse them when communicating with friends, family members or
+              followers.
+       </p>
+      </div>
+     </article>
+    </div>
+   </section>
+   <section class="tg-section tg-benefits-section">
+    <div class="tg-container">
+     <div class="tg-split-layout">
+      <div class="tg-split-content">
+       <h2 class="tg-left-heading">
+        Why Would You
+        <br/>
+        Want to Download
+        <br/>
+        Twitter GIFs?
+       </h2>
+       <p>
+        Twitter users may view hundreds of posts during a single browsing
+              session. Finding the right reaction, image or video for every
+              conversation can take a lot of time.
+       </p>
+       <div class="tg-icon-paragraph">
+        <div class="tg-character tg-yellow-character">
+         <span class="tg-crown">
+          ♛
+         </span>
+         <span class="tg-character-face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Ready-made GIFs can express almost every thought, emotion or
+                reaction. By keeping a collection of GIFs on your device, you can
+                quickly find the right response.
+        </p>
+       </div>
+      </div>
+      <div class="tg-illustration-area">
+       <div class="tg-phone-illustration">
+        <div class="tg-phone-circle">
+        </div>
+        <div class="tg-phone">
+         <div class="tg-phone-person">
+          &ssmile;
+         </div>
+        </div>
+        <span class="tg-heart-bubble tg-heart-1">
+         &hearts;
+        </span>
+        <span class="tg-heart-bubble tg-heart-2">
+         &hearts;
+        </span>
+        <span class="tg-heart-bubble tg-heart-3">
+         &hearts;
+        </span>
+        <span class="tg-heart-bubble tg-heart-4">
+         &hearts;
+        </span>
+        <span class="tg-heart-bubble tg-heart-5">
+         &hearts;
+        </span>
+        <span class="tg-heart-bubble tg-heart-6">
+         &hearts;
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="tg-split-layout tg-reverse-layout">
+      <div class="tg-large-character">
+       <div class="tg-large-circle">
+       </div>
+       <div class="tg-large-person">
+        &ssmile;
+       </div>
+       <span class="tg-decoration tg-decoration-one">
+        ✦
+       </span>
+       <span class="tg-decoration tg-decoration-two">
+        ✦
+       </span>
+       <span class="tg-decoration tg-decoration-three">
+        ♡
+       </span>
+      </div>
+      <div class="tg-split-content">
+       <p>
+        Twitter does not always make downloading content easy. Videos,
+              images and GIFs displayed in the feed may not have a direct save
+              button, even when the post is public.
+       </p>
+       <div class="tg-icon-paragraph">
+        <div class="tg-character tg-blue-character">
+         <span class="tg-character-face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Paste the public Twitter post URL into the box at the top of this
+                page, process the link and save the available GIF to your phone,
+                computer or other device.
+        </p>
+       </div>
+      </div>
+     </div>
+     <div class="tg-split-layout tg-account-layout">
+      <div class="tg-split-content">
+       <p>
+        Most Twitter accounts are public. Content posted by private or
+              restricted accounts cannot normally be processed. When a download
+              does not work, the post may be private, removed or unavailable.
+       </p>
+       <div class="tg-icon-paragraph">
+        <div class="tg-character tg-purple-character">
+         <span class="tg-character-face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Always download public content responsibly and avoid using
+                another creator&rsquo;s material without permission.
+        </p>
+       </div>
+      </div>
+      <div class="tg-net-illustration">
+       <div class="tg-net-circle">
+       </div>
+       <div class="tg-net-person">
+        &ssmile;
+       </div>
+       <div class="tg-net-handle">
+       </div>
+       <div class="tg-net-head">
+       </div>
+       <span class="tg-floating-heart tg-floating-heart-one">
+        &hearts;
+       </span>
+       <span class="tg-floating-heart tg-floating-heart-two">
+        &hearts;
+       </span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="tg-section">
+    <div class="tg-container">
+     <div class="tg-centered-heading">
+      <h2>
+       The Types of GIFs You Can Download With NKXUS&rsquo;s Twitter Tool
+      </h2>
+      <p>
+       Any GIF posted publicly on Twitter can be processed through the
+            downloader, provided the original post remains available.
+      </p>
+     </div>
+     <article class="tg-information-card tg-types-card">
+      <div class="tg-character tg-purple-character">
+       <span class="tg-character-face">
+        &ssmile;
+       </span>
+      </div>
+      <div>
+       <p>
+        You may want to keep a GIF because it makes you smile or because it
+              perfectly expresses a feeling. GIFs can be used in messages,
+              conversations and personal media collections.
+       </p>
+      </div>
+      <div>
+       <p>
+        The available quality depends on the source media. Processing speed
+              may depend on the post, file size, internet connection and whether
+              the media is still available.
+       </p>
+      </div>
+     </article>
+    </div>
+   </section>
+   <section class="tg-section">
+    <div class="tg-container">
+     <div class="tg-centered-heading tg-small-heading">
+      <h2>
+       Why Can&rsquo;t You Download Twitter GIFs Directly From the App?
+      </h2>
+      <p>
+       Understanding some of the common reasons.
+      </p>
+     </div>
+     <div class="tg-reason-grid">
+      <div class="tg-reason-illustration">
+       <div class="tg-two-people">
+        <div class="tg-person-circle tg-person-one">
+         &ssmile;
+        </div>
+        <div class="tg-person-circle tg-person-two">
+         &ssmile;
+        </div>
+        <span class="tg-reason-heart">
+         &hearts;
+        </span>
+       </div>
+      </div>
+      <div class="tg-reason-text">
+       <p>
+        Social media platforms manage very large amounts of media every
+              day. Providing direct downloads for every image, video and GIF can
+              increase infrastructure and platform-management requirements.
+       </p>
+       <div class="tg-icon-paragraph tg-compact-icon-paragraph">
+        <div class="tg-character tg-blue-character">
+         <span class="tg-character-face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Platform rules may limit direct saving even when a GIF is
+                displayed publicly.
+        </p>
+       </div>
+      </div>
+      <div class="tg-reason-text">
+       <p>
+        Content uploaded to Twitter is normally owned by the person,
+              business or creator who produced it. Downloading or republishing
+              that material without consent may create copyright concerns.
+       </p>
+      </div>
+      <div class="tg-reason-illustration">
+       <div class="tg-magnet-illustration">
+        <div class="tg-magnet-circle">
+        </div>
+        <div class="tg-magnet">
+         &cap;
+        </div>
+        <span class="tg-magnet-heart tg-magnet-heart-one">
+         &hearts;
+        </span>
+        <span class="tg-magnet-heart tg-magnet-heart-two">
+         &hearts;
+        </span>
+        <span class="tg-magnet-heart tg-magnet-heart-three">
+         &hearts;
+        </span>
+       </div>
+      </div>
+      <div class="tg-reason-illustration">
+       <div class="tg-star-illustration">
+        <span class="tg-large-star">
+         &starf;
+        </span>
+        <span class="tg-star-face">
+         &ssmile;
+        </span>
+       </div>
+      </div>
+      <div class="tg-reason-text">
+       <p>
+        Restricting direct downloads may reduce misuse, unauthorized
+              redistribution and situations where an original creator has no
+              control over how their work is reused.
+       </p>
+       <div class="tg-icon-paragraph tg-compact-icon-paragraph">
+        <div class="tg-character tg-yellow-character">
+         <span class="tg-crown">
+          ♛
+         </span>
+         <span class="tg-character-face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Use downloaded GIFs responsibly and respect the original
+                creator&rsquo;s rights.
+        </p>
+       </div>
+      </div>
+     </div>
+     <div class="tg-final-row">
+      <div>
+       <p>
+        The NKXUS downloader is provided as a convenient media utility.
+              Before downloading, reposting or using content, make sure you have
+              permission to do so.
+       </p>
+       <div class="tg-icon-paragraph tg-compact-icon-paragraph">
+        <div class="tg-character tg-blue-character">
+         <span class="tg-character-face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Save only public content and use it for responsible and lawful
+                purposes.
+        </p>
+       </div>
+      </div>
+      <div class="tg-large-character">
+       <div class="tg-large-circle">
+       </div>
+       <div class="tg-large-person">
+        &ssmile;
+       </div>
+       <span class="tg-decoration tg-decoration-one">
+        ✦
+       </span>
+       <span class="tg-decoration tg-decoration-three">
+        ♡
+       </span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="tg-section tg-how-section">
+    <div class="tg-container">
+     <div class="tg-centered-heading tg-small-heading">
+      <h2>
+       How To Use NKXUS&rsquo;s Twitter GIF Download Tool
+      </h2>
+      <p>
+       Saving a public Twitter GIF to your device is simple.
+      </p>
+     </div>
+     <div class="tg-step-grid">
+      <article class="tg-step-card tg-step-green">
+       <span class="tg-step-number">
+        1
+       </span>
+       <h3>
+        Copy the Twitter post URL
+       </h3>
+       <p>
+        Open the Twitter post containing the GIF. Select the share option
+              and copy the link.
+       </p>
+       <div class="tg-step-icon">
+        ➤
+       </div>
+      </article>
+      <article class="tg-step-card tg-step-blue">
+       <span class="tg-step-number">
+        2
+       </span>
+       <h3>
+        Paste the link into the box
+       </h3>
+       <p>
+        Return to this page and paste the copied post URL into the
+              downloader field.
+       </p>
+       <div class="tg-step-icon">
+        ◉
+       </div>
+      </article>
+      <article class="tg-step-card tg-step-purple">
+       <span class="tg-step-number">
+        3
+       </span>
+       <h3>
+        Choose and download the GIF
+       </h3>
+       <p>
+        Submit the link, choose the available GIF and save it to your
+              device.
+       </p>
+       <div class="tg-step-icon">
+        ⌄
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="tg-section tg-faq-section">
+    <div class="tg-container">
+     <h2 class="tg-faq-title">
+      Frequently Asked Questions
+     </h2>
+     <div class="tg-faq-wrapper">
+      <div class="tg-faq-top-icon">
+       &uarr;
+      </div>
+      <div class="tg-faq-grid">
+       <article class="tg-faq-item">
+        <button class="tg-faq-question" type="button">
+         <span>
+          What is the catch?
+         </span>
+         <span class="tg-faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="tg-faq-answer">
+         <p>
+          There is no hidden charge for using this page. NKXUS provides
+                  the downloader as a free utility. Always follow Twitter&rsquo;s rules
+                  and respect content ownership.
+         </p>
+        </div>
+       </article>
+       <article class="tg-faq-item">
+        <button class="tg-faq-question" type="button">
+         <span>
+          Will the tool work with my phone?
+         </span>
+         <span class="tg-faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="tg-faq-answer">
+         <p>
+          The page is responsive and can be used on Android, iPhone,
+                  tablets, laptops and desktop computers.
+         </p>
+        </div>
+       </article>
+       <article class="tg-faq-item">
+        <button class="tg-faq-question" type="button">
+         <span>
+          How good is the downloaded quality?
+         </span>
+         <span class="tg-faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="tg-faq-answer">
+         <p>
+          The available quality depends on the media uploaded to the
+                  original Twitter post.
+         </p>
+        </div>
+       </article>
+       <article class="tg-faq-item">
+        <button class="tg-faq-question" type="button">
+         <span>
+          Can the page damage my device?
+         </span>
+         <span class="tg-faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="tg-faq-answer">
+         <p>
+          The page processes the URL entered by you. Avoid unknown
+                  third-party pages, suspicious links and unsafe file redirects.
+         </p>
+        </div>
+       </article>
+       <article class="tg-faq-item">
+        <button class="tg-faq-question" type="button">
+         <span>
+          Will anyone know I downloaded a GIF?
+         </span>
+         <span class="tg-faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="tg-faq-answer">
+         <p>
+          The tool does not post anything to your account. It only
+                  processes the public post URL entered into the form.
+         </p>
+        </div>
+       </article>
+       <article class="tg-faq-item">
+        <button class="tg-faq-question" type="button">
+         <span>
+          Can downloading cause legal problems?
+         </span>
+         <span class="tg-faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="tg-faq-answer">
+         <p>
+          Laws differ depending on the country and use case. Do not use
+                  downloaded content illegally, commercially or without the
+                  creator&rsquo;s permission.
+         </p>
+        </div>
+       </article>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <div id="footer-placeholder">
+  </div>
+  <a class="tg-view-cart" href="cart.html">
+   <span class="tg-cart-count">
+    0
+   </span>
+   <span>
+    View cart
+   </span>
+  </a>
+  <script src="js/nkxus.js">
+  </script>
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+
+      const form = document.getElementById("twitterGifForm");
+      const input = document.getElementById("twitterPostUrl");
+      const message = document.getElementById("twitterFormMessage");
+
+      if (form && input && message) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const value = input.value.trim();
+
+          message.textContent = "";
+          message.classList.remove("error", "success");
+
+          if (!value) {
+            showMessage("Please enter a Twitter or X post URL.", "error");
+            input.focus();
+            return;
+          }
+
+          if (!isValidTwitterUrl(value)) {
+            showMessage(
+              "Please enter a valid twitter.com or x.com post URL.",
+              "error"
+            );
+
+            input.focus();
+            return;
+          }
+
+          showMessage(
+            "Valid Twitter link received. Connect this form to your backend downloader API.",
+            "success"
+          );
+        });
+      }
+
+      function isValidTwitterUrl(value) {
+        try {
+          const parsedUrl = new URL(value);
+
+          const hostname = parsedUrl.hostname
+            .replace("www.", "")
+            .toLowerCase();
+
+          return (
+            hostname === "twitter.com" ||
+            hostname === "x.com" ||
+            hostname === "mobile.twitter.com" ||
+            hostname === "mobile.x.com"
+          );
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function showMessage(text, type) {
+        message.textContent = text;
+        message.classList.add(type);
+      }
+
+      document.querySelectorAll(".tg-faq-question").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const currentItem = button.closest(".tg-faq-item");
+          const wasOpen = currentItem.classList.contains("open");
+
+          document.querySelectorAll(".tg-faq-item").forEach(function (item) {
+            item.classList.remove("open");
+          });
+
+          if (!wasOpen) {
+            currentItem.classList.add("open");
+          }
+        });
+      });
+
+    });
+  </script>
+ </body>
+</html>

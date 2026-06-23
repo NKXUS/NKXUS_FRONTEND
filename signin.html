@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>NKXUS | Sign In</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #f4f8f8;
+      color: #172020;
+      font-family: Arial, sans-serif;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 38px;
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand {
+      display: block;
+      margin-bottom: 28px;
+      color: #01b5b2;
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 30px;
+      text-align: center;
+    }
+
+    .subtitle {
+      margin-bottom: 28px;
+      color: #687474;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #ccd7d7;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #01b5b2;
+      box-shadow: 0 0 0 3px rgba(1, 181, 178, 0.12);
+    }
+
+    .auth-button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 10px;
+      background: #01b5b2;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .auth-button:hover {
+      background: #019c99;
+    }
+
+    .auth-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .auth-message {
+      min-height: 24px;
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .auth-message.success {
+      color: #11823b;
+    }
+
+    .auth-message.error {
+      color: #c62828;
+    }
+
+    .bottom-text {
+      margin-top: 22px;
+      color: #687474;
+      text-align: center;
+    }
+
+    .bottom-text a {
+      color: #01b5b2;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="auth-card">
+
+    <a href="index.html" class="brand">
+      NKXUS
+    </a>
+
+    <h1>Welcome Back</h1>
+
+    <p class="subtitle">
+      Sign in using your email and password.
+    </p>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="loginEmail">
+          Email address
+        </label>
+
+        <input
+          type="email"
+          id="loginEmail"
+          name="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">
+          Password
+        </label>
+
+        <input
+          type="password"
+          id="loginPassword"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button
+        type="submit"
+        class="auth-button"
+        id="loginButton"
+      >
+        Sign In
+      </button>
+
+      <p
+        id="loginMessage"
+        class="auth-message"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </form>
+
+    <p class="bottom-text">
+      Don't have an account?
+      <a href="signup.html">Create Account</a>
+    </p>
+
+  </main>
+
+  <script src="js/auth.js?v=20"></script>
+
+</body>
+</html>

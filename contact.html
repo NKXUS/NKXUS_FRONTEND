@@ -1,0 +1,617 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Contact Us | NKXUS</title>
+
+  <style>
+    :root {
+      --primary-color: #01b5b2;
+      --primary-dark: #019a97;
+      --text-color: #172020;
+      --muted-color: #697777;
+      --border-color: #d8e1e1;
+      --background-color: #f3f8f8;
+      --white: #ffffff;
+      --success-color: #168342;
+      --error-color: #c62828;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background-color);
+      color: var(--text-color);
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+    }
+
+    .contact-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 20px;
+    }
+
+    .contact-container {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--white);
+      box-shadow:
+        0 20px 60px
+        rgba(19, 54, 54, 0.12);
+    }
+
+    .contact-information {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 55px 45px;
+      background:
+        linear-gradient(
+          145deg,
+          var(--primary-color),
+          var(--primary-dark)
+        );
+      color: var(--white);
+    }
+
+    .brand {
+      display: inline-block;
+      margin-bottom: 38px;
+      color: var(--white);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .contact-information h1 {
+      margin-bottom: 18px;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.12;
+    }
+
+    .contact-information p {
+      max-width: 430px;
+      font-size: 16px;
+      line-height: 1.8;
+      opacity: 0.92;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 18px;
+      margin-top: 38px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-detail-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.17);
+      font-size: 19px;
+    }
+
+    .contact-detail span {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .contact-form-section {
+      padding: 55px 48px;
+    }
+
+    .contact-form-heading {
+      margin-bottom: 32px;
+    }
+
+    .contact-form-heading h2 {
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    .contact-form-heading p {
+      color: var(--muted-color);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .contact-form {
+      width: 100%;
+    }
+
+    .contact-form-group {
+      margin-bottom: 20px;
+    }
+
+    .contact-form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-color);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .contact-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      background: var(--white);
+      color: var(--text-color);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      outline: none;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .contact-input::placeholder {
+      color: #98a3a3;
+    }
+
+    .contact-input:focus {
+      border-color: var(--primary-color);
+      box-shadow:
+        0 0 0 4px
+        rgba(1, 181, 178, 0.12);
+    }
+
+    .contact-textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    .contact-submit-button {
+      width: 100%;
+      min-height: 50px;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 11px;
+      background: var(--primary-color);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .contact-submit-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow:
+        0 12px 28px
+        rgba(1, 181, 178, 0.25);
+    }
+
+    .contact-submit-button:active {
+      transform: translateY(0);
+    }
+
+    .contact-submit-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .contact-response-message {
+      min-height: 24px;
+      margin-top: 16px;
+      padding: 0 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .contact-response-message.success {
+      color: var(--success-color);
+    }
+
+    .contact-response-message.error {
+      color: var(--error-color);
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--primary-color);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 850px) {
+      .contact-container {
+        max-width: 650px;
+        grid-template-columns: 1fr;
+      }
+
+      .contact-information {
+        padding: 42px 30px;
+      }
+
+      .contact-form-section {
+        padding: 42px 30px;
+      }
+
+      .brand {
+        margin-bottom: 25px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .contact-page {
+        padding: 20px 12px;
+      }
+
+      .contact-container {
+        border-radius: 16px;
+      }
+
+      .contact-information,
+      .contact-form-section {
+        padding: 32px 20px;
+      }
+
+      .contact-information h1 {
+        font-size: 34px;
+      }
+
+      .contact-form-heading h2 {
+        font-size: 27px;
+      }
+
+      .contact-input {
+        padding: 13px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="contact-page">
+
+    <section class="contact-container">
+
+      <div class="contact-information">
+
+        <a href="index.html" class="brand">
+          NKXUS
+        </a>
+
+        <h1>Let’s talk.</h1>
+
+        <p>
+          Have questions about our services or need assistance?
+          Send us a message and our support team will get back
+          to you.
+        </p>
+
+        <div class="contact-details">
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              ✉
+            </div>
+
+            <span>
+              Send your query using the contact form
+            </span>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              ✓
+            </div>
+
+            <span>
+              Your request will be stored securely
+            </span>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              ⚡
+            </div>
+
+            <span>
+              Our support team will review your message
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="contact-form-section">
+
+        <div class="contact-form-heading">
+          <h2>Contact Us</h2>
+
+          <p>
+            Complete the form below and submit your message.
+          </p>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+
+          <div class="contact-form-group">
+
+            <label for="contactName">
+              Full Name
+            </label>
+
+            <input
+              type="text"
+              id="contactName"
+              name="name"
+              class="contact-input"
+              placeholder="Enter your full name"
+              maxlength="255"
+              autocomplete="name"
+              required
+            >
+
+          </div>
+
+          <div class="contact-form-group">
+
+            <label for="contactEmail">
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              id="contactEmail"
+              name="email"
+              class="contact-input"
+              placeholder="Enter your email address"
+              maxlength="255"
+              autocomplete="email"
+              required
+            >
+
+          </div>
+
+          <div class="contact-form-group">
+
+            <label for="contactMessage">
+              Message
+            </label>
+
+            <textarea
+              id="contactMessage"
+              name="message"
+              class="contact-input contact-textarea"
+              placeholder="Enter your message"
+              rows="6"
+              maxlength="5000"
+              required
+            ></textarea>
+
+          </div>
+
+          <button
+            type="submit"
+            id="contactSubmitButton"
+            class="contact-submit-button"
+          >
+            Contact Us
+          </button>
+
+          <p
+            id="contactResponseMessage"
+            class="contact-response-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+        </form>
+
+        <a href="index.html" class="home-link">
+          ← Back to Home
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SUPPORT_API_URL =
+        'http://127.0.0.1:8000/api/support-tickets';
+
+      const form =
+        document.getElementById('contactForm');
+
+      const nameInput =
+        document.getElementById('contactName');
+
+      const emailInput =
+        document.getElementById('contactEmail');
+
+      const messageInput =
+        document.getElementById('contactMessage');
+
+      const submitButton =
+        document.getElementById('contactSubmitButton');
+
+      const responseMessage =
+        document.getElementById('contactResponseMessage');
+
+      function showMessage(message, type = '') {
+        responseMessage.className =
+          'contact-response-message';
+
+        if (type) {
+          responseMessage.classList.add(type);
+        }
+
+        responseMessage.textContent = message;
+      }
+
+      function getErrorMessage(data, fallbackMessage) {
+        if (data && data.errors) {
+          const messages =
+            Object.values(data.errors).flat();
+
+          if (messages.length > 0) {
+            return messages.join(' ');
+          }
+        }
+
+        if (data && data.message) {
+          return data.message;
+        }
+
+        return fallbackMessage;
+      }
+
+      form.addEventListener(
+        'submit',
+        async function (event) {
+          event.preventDefault();
+
+          const name = nameInput.value.trim();
+          const email = emailInput.value.trim();
+          const message = messageInput.value.trim();
+
+          if (!name || !email || !message) {
+            showMessage(
+              'Please complete all fields.',
+              'error'
+            );
+
+            return;
+          }
+
+          submitButton.disabled = true;
+          submitButton.textContent = 'Submitting...';
+
+          showMessage('Submitting your message...');
+
+          try {
+            const response = await fetch(
+              SUPPORT_API_URL,
+              {
+                method: 'POST',
+
+                headers: {
+                  Accept: 'application/json',
+                  'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+                  name,
+                  email,
+                  message
+                })
+              }
+            );
+
+            const responseText =
+              await response.text();
+
+            let data = {};
+
+            if (responseText) {
+              try {
+                data = JSON.parse(responseText);
+              } catch (jsonError) {
+                console.error(
+                  'Laravel returned non-JSON:',
+                  responseText
+                );
+              }
+            }
+
+            if (!response.ok) {
+              throw new Error(
+                getErrorMessage(
+                  data,
+                  `Request failed with HTTP ${response.status}.`
+                )
+              );
+            }
+
+            showMessage(
+              data.message ||
+                'Your message has been submitted successfully.',
+              'success'
+            );
+
+            form.reset();
+          } catch (error) {
+            console.error(
+              'Contact form request failed:',
+              error
+            );
+
+            if (error instanceof TypeError) {
+              showMessage(
+                'Cannot connect to Laravel. Make sure the backend is running on port 8000.',
+                'error'
+              );
+            } else {
+              showMessage(
+                error.message ||
+                  'Unable to submit your message.',
+                'error'
+              );
+            }
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Contact Us';
+          }
+        }
+      );
+    })();
+  </script>
+
+</body>
+</html>
+

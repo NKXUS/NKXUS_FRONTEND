@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Download public TikTok videos for personal use with the NKXUS TikTok Video Downloader.">
+  <title>NKXUS | TikTok Video Downloader</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --text: #303236;
+  --body-text: #5f6068;
+  --orange: #ff513f;
+  --orange-dark: #f43d2d;
+  --cyan: #c9f7fb;
+  --cyan-strong: #83e4ec;
+  --cyan-line: #54cbd5;
+  --purple: #cda6ff;
+  --purple-dark: #6b30ba;
+  --purple-card: #ae72e8;
+  --gold: #ffd05a;
+  --green: #dff7e9;
+  --green-text: #0ecb64;
+  --blue-card: #c9f5fb;
+  --border: #e8e9ec;
+  --white: #ffffff;
+  --shadow: 0 14px 35px rgba(33, 36, 44, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #fff;
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  line-height: 1.55;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.section-container {
+  width: min(1480px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.hero-section {
+  padding: 80px 0 70px;
+  border-bottom: 1px solid #ececec;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 1180px;
+}
+
+.hero-section h1,
+.center-title,
+.feature-copy h2,
+.feature-copy h3 {
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.hero-section h1 {
+  font-size: clamp(42px, 5vw, 72px);
+  line-height: 1.08;
+}
+
+.hero-description {
+  max-width: 1050px;
+  margin: 28px auto 0;
+  color: #4e5057;
+  font-size: clamp(18px, 2vw, 28px);
+  line-height: 1.5;
+}
+
+.notice-bar {
+  width: min(680px, 100%);
+  margin: 110px auto 0;
+  padding: 14px 22px;
+  border-radius: 18px 18px 0 0;
+  background: #ddfaff;
+  color: #5e6670;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.download-form {
+  width: min(790px, 100%);
+  margin: 0 auto;
+  padding: 54px 74px 42px;
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.download-form label {
+  display: block;
+  margin-bottom: 10px;
+  color: #373940;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.download-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+}
+
+.download-row input {
+  width: 100%;
+  min-width: 0;
+  height: 68px;
+  padding: 0 20px;
+  border: 1px solid #d8dce4;
+  border-radius: 10px;
+  outline: none;
+  color: var(--text);
+  font-size: 17px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.download-row input::placeholder {
+  color: #bdc0cb;
+  font-weight: 600;
+}
+
+.download-row input:focus {
+  border-color: #65d8e2;
+  box-shadow: 0 0 0 4px rgba(101, 216, 226, 0.15);
+}
+
+.download-row button {
+  height: 68px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #fff;
+  cursor: pointer;
+  font-size: 21px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.download-row button:hover {
+  background: var(--orange-dark);
+  transform: translateY(-2px);
+}
+
+.form-message {
+  min-height: 26px;
+  margin-top: 12px;
+  color: var(--orange-dark);
+  font-size: 14px;
+}
+
+.form-message.success {
+  color: #0a9d55;
+}
+
+.privacy-note {
+  margin-top: 24px;
+  color: #8190a7;
+  font-size: 14px;
+}
+
+.content-section {
+  padding: 105px 0;
+}
+
+.intro-section {
+  padding-top: 125px;
+}
+
+.center-title {
+  max-width: 1250px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(38px, 4.8vw, 68px);
+  line-height: 1.15;
+}
+
+.center-copy,
+.feature-copy p,
+.rounded-info-card p,
+.inline-note p,
+.step-card p,
+.faq-answer p {
+  color: var(--body-text);
+  font-size: clamp(17px, 1.6vw, 25px);
+}
+
+.center-copy {
+  margin: 38px auto 0;
+  text-align: center;
+}
+
+.wide-copy {
+  max-width: 1320px;
+}
+
+.section-gap-small {
+  margin-top: 64px;
+}
+
+.rounded-info-card {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  margin-top: 70px;
+  padding: 50px 64px;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  background: #fff;
+}
+
+.mini-character {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: 0 0 92px;
+}
+
+.mini-character::before {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  width: 48px;
+  height: 58px;
+  border-radius: 50% 50% 32% 32%;
+}
+
+.mini-character::after {
+  content: "";
+  position: absolute;
+  bottom: 18px;
+  width: 84px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+.mini-character .face {
+  position: relative;
+  z-index: 2;
+  margin-top: 6px;
+  font-size: 23px;
+  transform: rotate(180deg);
+}
+
+.mini-character .crown {
+  position: absolute;
+  z-index: 3;
+  top: 6px;
+  font-size: 22px;
+}
+
+.purple-character {
+  background: #efe7ff;
+}
+
+.purple-character::before,
+.purple-character::after {
+  background: var(--purple);
+}
+
+.purple-character .face {
+  color: var(--purple-dark);
+}
+
+.gold-character {
+  background: #fff3d2;
+}
+
+.gold-character::before,
+.gold-character::after {
+  background: var(--gold);
+}
+
+.gold-character .face {
+  color: #a97700;
+}
+
+.gold-character .crown {
+  color: #e8aa00;
+}
+
+.cyan-character {
+  background: #d7fbfd;
+}
+
+.cyan-character::before,
+.cyan-character::after {
+  background: var(--cyan-strong);
+}
+
+.cyan-character .face {
+  color: #299ca7;
+}
+
+.two-column-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 90px;
+  align-items: center;
+}
+
+.feature-copy {
+  max-width: 680px;
+}
+
+.feature-copy h2 {
+  font-size: clamp(46px, 5.2vw, 76px);
+  line-height: 1.08;
+}
+
+.feature-copy h3 {
+  font-size: clamp(36px, 4vw, 60px);
+  line-height: 1.12;
+}
+
+.feature-copy > p {
+  margin-top: 42px;
+}
+
+.inline-note {
+  display: flex;
+  gap: 34px;
+  align-items: flex-start;
+  margin-top: 42px;
+}
+
+.inline-note p {
+  font-size: clamp(16px, 1.45vw, 22px);
+}
+
+.large-illustration {
+  position: relative;
+  min-height: 510px;
+  display: grid;
+  place-items: center;
+}
+
+.phone-shell {
+  position: relative;
+  width: 360px;
+  height: 455px;
+  border: 20px solid #b8f5f8;
+  border-radius: 42px;
+  background: #fff;
+}
+
+.phone-shell::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 115px;
+  height: 34px;
+  border-radius: 0 0 18px 18px;
+  background: #b8f5f8;
+  transform: translateX(-50%);
+}
+
+.phone-illustration::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: #d5fbfc;
+}
+
+.phone-person {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 215px;
+  height: 180px;
+  border-radius: 50% 50% 0 0;
+  background: var(--cyan-strong);
+  transform: translateX(-50%);
+}
+
+.phone-person .face,
+.person .face,
+.aqua-person .face,
+.community-person .face {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  color: #37a8b2;
+  font-size: 42px;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.bubble-heart {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 58px;
+  border: 2px solid #57d4dd;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--orange);
+  font-size: 30px;
+}
+
+.bubble-heart::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  width: 15px;
+  height: 15px;
+  border-right: 2px solid #57d4dd;
+  border-bottom: 2px solid #57d4dd;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.heart-one {
+  top: 30px;
+  left: 17%;
+}
+
+.heart-two {
+  top: 110px;
+  right: 8%;
+}
+
+.heart-three {
+  bottom: 50px;
+  left: 9%;
+}
+
+.celebration-circle,
+.aqua-circle {
+  position: relative;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: #ece9ff;
+}
+
+.person {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 245px;
+  height: 280px;
+  border-radius: 50% 50% 24% 24%;
+  transform: translateX(-50%);
+}
+
+.purple-person {
+  background: var(--purple);
+}
+
+.purple-person .face {
+  color: var(--purple-dark);
+}
+
+.floating-like {
+  position: absolute;
+  z-index: 3;
+  padding: 8px 16px;
+  border-radius: 6px 6px 6px 0;
+  background: var(--orange);
+  color: #fff;
+  font-size: 30px;
+}
+
+.celebration-illustration .like-a {
+  top: 70px;
+  left: 40px;
+}
+
+.celebration-illustration .like-b {
+  right: 40px;
+  bottom: 100px;
+}
+
+.spark {
+  position: absolute;
+  color: var(--orange);
+  font-size: 45px;
+}
+
+.spark-a {
+  top: -10px;
+  left: 60px;
+}
+
+.spark-b {
+  top: 40px;
+  right: 20px;
+}
+
+.aqua-circle {
+  background: #d4fafb;
+}
+
+.aqua-person {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 230px;
+  height: 300px;
+  border-radius: 50% 50% 20% 20%;
+  background: var(--cyan-strong);
+  transform: translateX(-50%);
+}
+
+.net-stick {
+  position: absolute;
+  z-index: 4;
+  top: 25px;
+  left: 50%;
+  width: 8px;
+  height: 330px;
+  border-radius: 8px;
+  background: #4caab4;
+  transform: rotate(-18deg);
+  transform-origin: top;
+}
+
+.net-head {
+  position: absolute;
+  z-index: 5;
+  top: 5px;
+  left: 43%;
+  width: 165px;
+  height: 90px;
+  border: 7px solid #4caab4;
+  border-radius: 50%;
+  transform: rotate(15deg);
+}
+
+.round-like {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--orange);
+  color: white;
+  font-size: 36px;
+}
+
+.like-one {
+  top: 30px;
+  left: 5%;
+  width: 102px;
+  height: 102px;
+}
+
+.like-two {
+  top: 120px;
+  left: 23%;
+  width: 72px;
+  height: 72px;
+}
+
+.people-illustration {
+  min-height: 500px;
+}
+
+.people-circle {
+  position: absolute;
+  bottom: 25px;
+  border-radius: 50%;
+  background: #ece9ff;
+}
+
+.small-person-circle {
+  left: 8%;
+  width: 230px;
+  height: 230px;
+}
+
+.big-person-circle {
+  right: 6%;
+  width: 340px;
+  height: 340px;
+}
+
+.people-circle .person {
+  width: 54%;
+  height: 70%;
+}
+
+.people-illustration .like-a {
+  top: 95px;
+  left: 28%;
+}
+
+.people-illustration .like-b {
+  top: 45px;
+  right: 18%;
+}
+
+.magnet {
+  position: absolute;
+  right: -35px;
+  top: 145px;
+  width: 170px;
+  height: 190px;
+  border: 34px solid #5fd0da;
+  border-bottom-color: var(--orange);
+  border-radius: 95px 95px 70px 70px;
+  transform: rotate(18deg);
+}
+
+.magnet-heart {
+  position: absolute;
+  color: var(--orange);
+  font-size: 38px;
+}
+
+.mh-one {
+  right: -85px;
+  top: 105px;
+}
+
+.mh-two {
+  right: -135px;
+  top: 190px;
+}
+
+.mh-three {
+  right: -90px;
+  bottom: 80px;
+}
+
+.big-star {
+  color: #fff1c9;
+  font-size: 460px;
+  line-height: 1;
+}
+
+.small-star {
+  position: absolute;
+  color: var(--gold);
+  font-size: 190px;
+}
+
+.community-illustration {
+  min-height: 430px;
+}
+
+.community-person {
+  position: absolute;
+  bottom: 60px;
+  width: 190px;
+  height: 285px;
+  border-radius: 50% 50% 38% 38%;
+  background: #97eaf0;
+}
+
+.community-person .face {
+  top: 45px;
+}
+
+.community-illustration .left-person,
+.faq-top-illustration .left-person {
+  left: 18%;
+  transform: rotate(-38deg);
+}
+
+.community-illustration .center-person,
+.faq-top-illustration .center-person {
+  left: 50%;
+  transform: translateX(-50%);
+  background: #c8f6f8;
+}
+
+.community-illustration .right-person,
+.faq-top-illustration .right-person {
+  right: 18%;
+  transform: rotate(38deg);
+}
+
+.community-arrow {
+  position: absolute;
+  z-index: 3;
+  bottom: 30px;
+  left: 50%;
+  color: white;
+  font-size: 220px;
+  font-weight: 700;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.steps-section {
+  padding-top: 130px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 70px;
+}
+
+.step-card {
+  position: relative;
+  min-height: 470px;
+  overflow: hidden;
+  padding: 38px 34px;
+  border-radius: 30px;
+}
+
+.step-card h3 {
+  padding-left: 60px;
+  font-size: clamp(23px, 2vw, 31px);
+  line-height: 1.45;
+}
+
+.step-card p {
+  position: relative;
+  z-index: 2;
+  margin-top: 35px;
+  font-size: clamp(16px, 1.35vw, 21px);
+}
+
+.step-number {
+  position: absolute;
+  top: 34px;
+  left: 32px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  font-size: 21px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.step-green {
+  background: var(--green);
+  color: var(--green-text);
+}
+
+.step-green p {
+  color: #4c7a65;
+}
+
+.step-blue {
+  background: var(--blue-card);
+  color: #3a93a6;
+}
+
+.step-blue p {
+  color: #3a93a6;
+}
+
+.step-purple {
+  background: var(--purple-card);
+  color: #fff;
+}
+
+.step-purple p {
+  color: #fff;
+}
+
+.step-decoration {
+  position: absolute;
+  right: -20px;
+  bottom: 30px;
+  opacity: 0.65;
+}
+
+.share-decoration span {
+  display: block;
+  width: 120px;
+  height: 36px;
+  margin: 10px 0;
+  border-radius: 20px;
+  background: #a8e8bd;
+}
+
+.disc-decoration {
+  width: 150px;
+  height: 150px;
+  border: 24px solid #69deeb;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.download-decoration {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 26px;
+  background: white;
+  color: #a66be3;
+  font-size: 80px;
+  font-weight: 700;
+}
+
+.faq-section {
+  padding-top: 120px;
+}
+
+.faq-top-illustration {
+  position: relative;
+  width: 390px;
+  height: 260px;
+  margin: 60px auto -55px;
+}
+
+.faq-top-illustration .community-person {
+  width: 110px;
+  height: 185px;
+  bottom: 0;
+}
+
+.faq-top-illustration .left-person {
+  left: 18%;
+}
+
+.faq-top-illustration .right-person {
+  right: 18%;
+}
+
+.faq-top-illustration .community-arrow {
+  bottom: -20px;
+  font-size: 160px;
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  padding: 105px 60px 70px;
+  border-radius: 40px;
+  background: #dcfaff;
+}
+
+.faq-card {
+  position: relative;
+  overflow: visible;
+  border-radius: 28px;
+  background: #fff;
+}
+
+.faq-question {
+  position: relative;
+  width: 100%;
+  padding: 38px 68px 24px 38px;
+  border: 0;
+  background: transparent;
+  color: #25272d;
+  cursor: pointer;
+  text-align: left;
+  font-size: clamp(22px, 2vw, 31px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.faq-icon {
+  position: absolute;
+  top: -25px;
+  right: -12px;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #e7fcff;
+  color: #2b9ba7;
+  font-size: 38px;
+  box-shadow: 0 8px 20px rgba(51, 129, 137, 0.12);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.faq-card.open .faq-answer {
+  max-height: 430px;
+}
+
+.faq-answer p {
+  padding: 0 38px 38px;
+  font-size: clamp(16px, 1.45vw, 21px);
+}
+
+@media (max-width: 1050px) {
+  .rounded-info-card {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .rounded-info-card > div:last-child {
+    grid-column: 2;
+  }
+
+  .download-row {
+    grid-template-columns: 1fr;
+  }
+
+  .download-row button {
+    width: 100%;
+  }
+
+  .two-column-feature {
+    gap: 55px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .step-card {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 820px) {
+  .section-container {
+    width: min(100% - 28px, 1480px);
+  }
+
+  .hero-section {
+    padding: 54px 0 48px;
+  }
+
+  .notice-bar {
+    margin-top: 65px;
+  }
+
+  .download-form {
+    padding: 34px 24px 28px;
+    border-radius: 26px;
+  }
+
+  .content-section,
+  .intro-section {
+    padding: 72px 0;
+  }
+
+  .two-column-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-copy {
+    max-width: none;
+  }
+
+  .reverse-on-mobile .large-illustration {
+    order: 2;
+  }
+
+  .large-illustration {
+    min-height: 400px;
+  }
+
+  .rounded-info-card {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 36px 26px;
+  }
+
+  .rounded-info-card > div:last-child {
+    grid-column: auto;
+  }
+
+  .mini-character {
+    margin: 0 auto;
+  }
+
+  .faq-panel {
+    grid-template-columns: 1fr;
+    padding: 90px 22px 34px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-section h1 {
+    font-size: 39px;
+  }
+
+  .hero-description {
+    font-size: 17px;
+  }
+
+  .notice-bar {
+    padding: 13px;
+    font-size: 13px;
+  }
+
+  .download-form label {
+    font-size: 15px;
+  }
+
+  .download-row input,
+  .download-row button {
+    height: 58px;
+    font-size: 15px;
+  }
+
+  .center-title {
+    font-size: 35px;
+  }
+
+  .feature-copy h2 {
+    font-size: 42px;
+  }
+
+  .feature-copy h3 {
+    font-size: 34px;
+  }
+
+  .center-copy,
+  .feature-copy p,
+  .rounded-info-card p,
+  .inline-note p {
+    font-size: 16px;
+  }
+
+  .inline-note {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .inline-note .mini-character {
+    margin: 0;
+  }
+
+  .phone-illustration::before,
+  .celebration-circle,
+  .aqua-circle {
+    width: 320px;
+    height: 320px;
+  }
+
+  .phone-shell {
+    width: 220px;
+    height: 300px;
+    border-width: 13px;
+  }
+
+  .phone-person {
+    width: 140px;
+    height: 115px;
+  }
+
+  .person {
+    width: 160px;
+    height: 190px;
+  }
+
+  .net-stick {
+    height: 225px;
+  }
+
+  .net-head {
+    width: 110px;
+    height: 62px;
+  }
+
+  .big-star {
+    font-size: 300px;
+  }
+
+  .small-star {
+    font-size: 125px;
+  }
+
+  .people-illustration {
+    transform: scale(0.8);
+  }
+
+  .community-illustration {
+    transform: scale(0.78);
+  }
+
+  .step-card {
+    min-height: 420px;
+  }
+
+  .step-card h3 {
+    padding-left: 48px;
+    font-size: 23px;
+  }
+
+  .step-number {
+    left: 24px;
+  }
+
+  .faq-top-illustration {
+    transform: scale(0.8);
+  }
+
+  .faq-question {
+    padding: 32px 55px 20px 25px;
+    font-size: 21px;
+  }
+
+  .faq-answer p {
+    padding: 0 25px 30px;
+    font-size: 15px;
+  }
+
+  .faq-icon {
+    width: 58px;
+    height: 58px;
+    font-size: 30px;
+  }
+}
+
+
+/* FOOTER */
+.site-footer {
+  padding: 35px 34px 22px;
+  background: #fff;
+}
+
+.footer-shell {
+  overflow: hidden;
+  border-radius: 36px;
+  background: #f7f8fc;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 260px minmax(220px, 0.9fr) minmax(360px, 1.2fr) minmax(360px, 1fr);
+  gap: 50px;
+  padding: 48px 54px 70px;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: #050505;
+  text-decoration: none;
+}
+
+.footer-logo-mark {
+  position: relative;
+  width: 70px;
+  height: 48px;
+}
+
+.logo-loop {
+  position: absolute;
+  top: 8px;
+  width: 38px;
+  height: 30px;
+  border: 10px solid var(--orange);
+  border-radius: 22px;
+}
+
+.loop-left {
+  left: 2px;
+  transform: rotate(42deg);
+}
+
+.loop-right {
+  right: 2px;
+  transform: rotate(-42deg);
+}
+
+.footer-logo-text {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.footer-links-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links-column a {
+  color: #111827;
+  text-decoration: none;
+  font-size: 18px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-links-column a:hover {
+  color: var(--orange);
+  transform: translateX(4px);
+}
+
+.footer-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.footer-cta {
+  display: flex;
+  min-height: 70px;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 24px;
+  border-radius: 10px;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.footer-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(47, 49, 57, 0.12);
+}
+
+.instagram-cta {
+  background: var(--orange);
+}
+
+.tiktok-cta {
+  background: #9d29f3;
+}
+
+.footer-meta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 40px;
+  align-items: center;
+  padding: 0 54px 46px;
+}
+
+.language-button,
+.back-to-top {
+  border: 0;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(44, 50, 67, 0.08);
+}
+
+.language-button {
+  display: inline-flex;
+  min-width: 190px;
+  height: 62px;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  border-radius: 15px;
+  color: #374151;
+  font-size: 16px;
+}
+
+.language-arrows {
+  margin-left: 15px;
+  color: #6b7280;
+}
+
+.copyright {
+  color: #8b95aa;
+  font-size: 15px;
+}
+
+.back-to-top {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: #7b8089;
+  font-size: 28px;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 28px 36px 0;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 38px;
+}
+
+.legal-links a {
+  color: #7d879a;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.payment-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.payment-badge {
+  display: inline-flex;
+  min-width: 48px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  border: 1px solid #ccd1da;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.security-badge {
+  color: #171717;
+}
+
+.apple-badge {
+  background: #050505;
+  color: #fff;
+}
+
+.visa-badge {
+  color: #253a8f;
+  font-size: 19px;
+  font-style: italic;
+}
+
+.master-badge {
+  color: #ff3b30;
+  font-size: 22px;
+  letter-spacing: -8px;
+  padding-right: 16px;
+}
+
+.amex-badge {
+  color: #149ed3;
+}
+
+.diners-badge {
+  color: #1972b7;
+  font-size: 21px;
+}
+
+@media (max-width: 1200px) {
+  .footer-main {
+    grid-template-columns: 220px 1fr 1.35fr;
+  }
+
+  .footer-buttons {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .site-footer {
+    padding: 20px 14px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 28px;
+    padding: 38px 28px 48px;
+  }
+
+  .footer-brand,
+  .footer-buttons {
+    grid-column: 1 / -1;
+  }
+
+  .footer-meta {
+    grid-template-columns: 1fr auto;
+    padding: 0 28px 34px;
+  }
+
+  .copyright {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 18px 0;
+  }
+
+  .payment-badges {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand,
+  .footer-buttons {
+    grid-column: auto;
+  }
+
+  .footer-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-logo-text {
+    font-size: 32px;
+  }
+
+  .footer-links-column a {
+    font-size: 16px;
+  }
+
+  .footer-cta {
+    min-height: 58px;
+    font-size: 16px;
+  }
+
+  .footer-meta {
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+  }
+
+  .language-button {
+    min-width: 160px;
+  }
+
+  .legal-links {
+    gap: 18px;
+  }
+}
+
+
+/* LARGE DESKTOP SCALE UPDATE */
+body {
+  font-size: 18px;
+}
+
+.section-container {
+  width: min(1640px, calc(100% - 70px));
+}
+
+.hero-section {
+  padding: 105px 0 95px;
+}
+
+.hero-section h1 {
+  font-size: clamp(56px, 5.8vw, 88px);
+}
+
+.hero-description {
+  max-width: 1240px;
+  margin-top: 34px;
+  font-size: clamp(22px, 2.25vw, 34px);
+  line-height: 1.55;
+}
+
+.notice-bar {
+  width: min(820px, 100%);
+  margin-top: 130px;
+  padding: 18px 26px;
+  font-size: 20px;
+}
+
+.download-form {
+  width: min(960px, 100%);
+  padding: 66px 90px 52px;
+}
+
+.download-form label {
+  font-size: 21px;
+}
+
+.download-row {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+}
+
+.download-row input,
+.download-row button {
+  height: 78px;
+  font-size: 20px;
+}
+
+.download-row button {
+  font-size: 24px;
+}
+
+.privacy-note {
+  font-size: 17px;
+}
+
+.content-section {
+  padding: 135px 0;
+}
+
+.intro-section {
+  padding-top: 155px;
+}
+
+.center-title {
+  max-width: 1420px;
+  font-size: clamp(50px, 5.2vw, 80px);
+  line-height: 1.14;
+}
+
+.center-copy,
+.feature-copy p,
+.rounded-info-card p,
+.inline-note p,
+.step-card p,
+.faq-answer p {
+  font-size: clamp(20px, 1.8vw, 29px);
+  line-height: 1.7;
+}
+
+.center-copy {
+  margin-top: 46px;
+}
+
+.rounded-info-card {
+  grid-template-columns: 130px 1fr 1fr;
+  gap: 72px;
+  margin-top: 88px;
+  padding: 66px 82px;
+}
+
+.mini-character {
+  width: 108px;
+  height: 108px;
+  flex-basis: 108px;
+}
+
+.feature-copy {
+  max-width: 760px;
+}
+
+.feature-copy h2 {
+  font-size: clamp(58px, 5.8vw, 88px);
+}
+
+.feature-copy h3 {
+  font-size: clamp(46px, 4.6vw, 70px);
+}
+
+.feature-copy > p {
+  margin-top: 50px;
+}
+
+.inline-note {
+  gap: 40px;
+  margin-top: 50px;
+}
+
+.inline-note p {
+  font-size: clamp(19px, 1.65vw, 25px);
+}
+
+.two-column-feature {
+  gap: 120px;
+}
+
+.large-illustration {
+  min-height: 590px;
+}
+
+.steps-grid {
+  gap: 36px;
+  margin-top: 88px;
+}
+
+.step-card {
+  min-height: 560px;
+  padding: 48px 42px;
+}
+
+.step-card h3 {
+  font-size: clamp(27px, 2.25vw, 36px);
+}
+
+.step-card p {
+  font-size: clamp(19px, 1.55vw, 24px);
+}
+
+.faq-panel {
+  gap: 36px;
+  padding: 125px 75px 85px;
+}
+
+.faq-question {
+  padding: 48px 84px 30px 48px;
+  font-size: clamp(26px, 2.3vw, 36px);
+}
+
+.faq-answer p {
+  padding: 0 48px 48px;
+  font-size: clamp(18px, 1.6vw, 24px);
+}
+
+.footer-main {
+  grid-template-columns: 300px minmax(250px, 0.9fr) minmax(410px, 1.25fr) minmax(420px, 1fr);
+  gap: 62px;
+  padding: 62px 68px 82px;
+}
+
+.footer-logo-text {
+  font-size: 44px;
+}
+
+.footer-links-column {
+  gap: 15px;
+}
+
+.footer-links-column a {
+  font-size: 21px;
+}
+
+.footer-cta {
+  min-height: 80px;
+  font-size: 22px;
+}
+
+.footer-meta {
+  padding: 0 68px 56px;
+}
+
+.language-button {
+  min-width: 215px;
+  height: 68px;
+  font-size: 18px;
+}
+
+.copyright,
+.legal-links a {
+  font-size: 17px;
+}
+
+.footer-bottom {
+  padding: 32px 44px 0;
+}
+
+@media (max-width: 1200px) {
+  .section-container {
+    width: min(100% - 44px, 1640px);
+  }
+
+  .footer-main {
+    grid-template-columns: 240px 1fr 1.3fr;
+  }
+}
+
+@media (max-width: 820px) {
+  body {
+    font-size: 17px;
+  }
+
+  .section-container {
+    width: min(100% - 26px, 1640px);
+  }
+
+  .hero-section h1 {
+    font-size: 48px;
+  }
+
+  .hero-description {
+    font-size: 20px;
+  }
+
+  .center-title {
+    font-size: 42px;
+  }
+
+  .feature-copy h2 {
+    font-size: 48px;
+  }
+
+  .feature-copy h3 {
+    font-size: 40px;
+  }
+
+  .center-copy,
+  .feature-copy p,
+  .rounded-info-card p,
+  .inline-note p {
+    font-size: 18px;
+  }
+
+  .download-form {
+    padding: 38px 26px 30px;
+  }
+
+  .download-row {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-links-column a {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-section h1 {
+    font-size: 40px;
+  }
+
+  .center-title {
+    font-size: 36px;
+  }
+
+  .feature-copy h2 {
+    font-size: 42px;
+  }
+
+  .feature-copy h3 {
+    font-size: 35px;
+  }
+
+  .center-copy,
+  .feature-copy p,
+  .rounded-info-card p,
+  .inline-note p,
+  .step-card p,
+  .faq-answer p {
+    font-size: 17px;
+  }
+
+  .footer-logo-text {
+    font-size: 34px;
+  }
+}
+
+  
+
+/* ===== Compact, smarter sizing overrides ===== */
+body {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.section-container {
+  width: min(1180px, calc(100% - 36px));
+}
+
+.hero-section {
+  padding: 52px 0 44px;
+}
+
+.hero-content {
+  max-width: 980px;
+}
+
+.hero-section h1 {
+  font-size: clamp(34px, 4.1vw, 56px);
+  line-height: 1.08;
+}
+
+.hero-description {
+  max-width: 860px;
+  margin-top: 18px;
+  font-size: clamp(15px, 1.45vw, 20px);
+  line-height: 1.45;
+}
+
+.notice-bar {
+  width: min(590px, 100%);
+  margin-top: 62px;
+  padding: 10px 16px;
+  border-radius: 14px 14px 0 0;
+  font-size: 13px;
+}
+
+.download-form {
+  width: min(690px, 100%);
+  padding: 34px 44px 28px;
+  border-radius: 26px;
+}
+
+.download-form label {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.download-row {
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 14px;
+}
+
+.download-row input,
+.download-row button {
+  height: 52px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.download-row input {
+  padding: 0 15px;
+}
+
+.form-message {
+  min-height: 20px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.privacy-note {
+  margin-top: 16px;
+  font-size: 12px;
+}
+
+.content-section {
+  padding: 68px 0;
+}
+
+.intro-section {
+  padding-top: 78px;
+}
+
+.center-title {
+  max-width: 1000px;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.14;
+}
+
+.center-copy,
+.feature-copy p,
+.rounded-info-card p,
+.inline-note p,
+.step-card p,
+.faq-answer p {
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.6;
+}
+
+.center-copy {
+  margin-top: 24px;
+}
+
+.wide-copy {
+  max-width: 1080px;
+}
+
+.section-gap-small {
+  margin-top: 40px;
+}
+
+.rounded-info-card {
+  grid-template-columns: 78px 1fr 1fr;
+  gap: 34px;
+  margin-top: 44px;
+  padding: 32px 42px;
+  border-radius: 24px;
+}
+
+.mini-character {
+  width: 70px;
+}
+
+.two-column-feature {
+  gap: 64px;
+}
+
+.feature-copy h2 {
+  font-size: clamp(34px, 4vw, 54px);
+}
+
+.feature-copy h3 {
+  font-size: clamp(28px, 3vw, 43px);
+}
+
+.large-illustration {
+  min-height: 390px;
+  transform: scale(.88);
+  transform-origin: center;
+}
+
+.steps-grid {
+  gap: 22px;
+}
+
+.step-card {
+  min-height: 360px;
+  padding: 28px 26px;
+  border-radius: 24px;
+}
+
+.step-card h3 {
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+
+.inline-note {
+  padding: 25px 30px;
+  border-radius: 22px;
+}
+
+.faq-top-illustration {
+  transform: scale(.84);
+  transform-origin: bottom center;
+  margin-top: 28px;
+  margin-bottom: -28px;
+}
+
+.faq-panel {
+  gap: 20px;
+  padding: 68px 40px 44px;
+  border-radius: 28px;
+}
+
+.faq-card {
+  border-radius: 20px;
+}
+
+.faq-question {
+  padding: 25px 54px 18px 26px;
+  font-size: clamp(17px, 1.45vw, 22px);
+}
+
+.faq-icon {
+  top: -18px;
+  right: -8px;
+  width: 52px;
+  height: 52px;
+  font-size: 27px;
+}
+
+.faq-answer p {
+  padding: 0 26px 26px;
+}
+
+@media (max-width: 1050px) {
+  .download-row {
+    grid-template-columns: 1fr;
+  }
+
+  .rounded-info-card {
+    grid-template-columns: 70px 1fr;
+  }
+
+  .two-column-feature {
+    gap: 36px;
+  }
+
+  .large-illustration {
+    transform: scale(.82);
+  }
+}
+
+@media (max-width: 820px) {
+  .section-container {
+    width: min(100% - 24px, 1180px);
+  }
+
+  .hero-section {
+    padding: 42px 0 36px;
+  }
+
+  .notice-bar {
+    margin-top: 42px;
+  }
+
+  .download-form {
+    padding: 26px 20px 22px;
+    border-radius: 20px;
+  }
+
+  .content-section,
+  .intro-section {
+    padding: 52px 0;
+  }
+
+  .rounded-info-card {
+    padding: 26px 22px;
+    gap: 20px;
+  }
+
+  .large-illustration {
+    min-height: 320px;
+    transform: scale(.78);
+  }
+
+  .faq-panel {
+    padding: 58px 18px 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-section h1 {
+    font-size: 31px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .notice-bar {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .download-row input,
+  .download-row button {
+    height: 48px;
+    font-size: 13px;
+  }
+
+  .center-title {
+    font-size: 28px;
+  }
+
+  .feature-copy h2 {
+    font-size: 34px;
+  }
+
+  .feature-copy h3 {
+    font-size: 28px;
+  }
+
+  .center-copy,
+  .feature-copy p,
+  .rounded-info-card p,
+  .inline-note p,
+  .step-card p,
+  .faq-answer p {
+    font-size: 14px;
+  }
+
+  .large-illustration {
+    min-height: 270px;
+    transform: scale(.68);
+  }
+
+  .faq-question {
+    font-size: 16px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div id="header-placeholder"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="section-container hero-content">
+        <h1>TikTok Video Downloader</h1>
+
+        <p class="hero-description">
+          This NKXUS free tool helps you save public TikTok videos to your phone,
+          computer, or other device for personal viewing.
+        </p>
+
+        <div class="notice-bar">
+          The TikTok post must be public and available to view.
+        </div>
+
+        <form class="download-form" id="downloadForm" novalidate>
+          <label for="tiktokUrl">TIKTOK POST URL</label>
+
+          <div class="download-row">
+            <input
+              id="tiktokUrl"
+              name="tiktokUrl"
+              type="url"
+              placeholder="https://www.tiktok.com/@username/video/..."
+              autocomplete="off"
+              required
+            >
+            <button type="submit">Download</button>
+          </div>
+
+          <p class="form-message" id="formMessage" aria-live="polite"></p>
+        </form>
+
+        <p class="privacy-note">
+          Please only download videos you have permission to save and use.
+        </p>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="content-section intro-section">
+      <div class="section-container">
+        <h2 class="center-title">What Is NKXUS’s Free TikTok Video Downloader?</h2>
+
+        <p class="center-copy wide-copy">
+          TikTok moves quickly, and useful or entertaining videos can be difficult
+          to find again. The NKXUS downloader gives you a simple way to save a
+          public video link for personal viewing on your own device.
+        </p>
+
+        <article class="rounded-info-card">
+          <div class="mini-character purple-character" aria-hidden="true">
+            <span class="face">⌣</span>
+          </div>
+
+          <div>
+            <p>
+              A creator may turn off TikTok’s built-in download option. In that
+              situation, you may still be able to bookmark or share the post, but
+              you should always respect the creator’s rights and TikTok’s terms.
+            </p>
+          </div>
+
+          <div>
+            <p>
+              NKXUS is designed as a simple front-end tool for public links. Use
+              downloaded content responsibly, do not repost content without
+              permission, and never use private or restricted material.
+            </p>
+          </div>
+        </article>
+
+        <p class="center-copy wide-copy section-gap-small">
+          Video quality can depend on the original upload and the service connected
+          to this page. A real download feature requires a permitted server-side API
+          or backend service.
+        </p>
+
+        <article class="rounded-info-card">
+          <div class="mini-character gold-character" aria-hidden="true">
+            <span class="crown">♛</span>
+            <span class="face">⌣</span>
+          </div>
+
+          <div>
+            <p>
+              We created the page to make the process easy: paste a public TikTok
+              URL, validate it, and send it to your approved backend downloader.
+            </p>
+          </div>
+
+          <div>
+            <p>
+              No account password should ever be requested. A legitimate download
+              flow only needs the public URL and should clearly explain what data is
+              processed.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHY DOWNLOAD -->
+    <section class="content-section">
+      <div class="section-container two-column-feature">
+        <div class="feature-copy">
+          <h2>Why Would You Want to Download TikTok Videos?</h2>
+          <p>
+            TikTok feeds move fast, so it is easy to lose a useful tutorial,
+            recipe, product demonstration, or creative clip you hoped to watch
+            later.
+          </p>
+
+          <div class="inline-note">
+            <div class="mini-character gold-character" aria-hidden="true">
+              <span class="crown">♛</span>
+              <span class="face">⌣</span>
+            </div>
+            <p>
+              Saving a permitted copy can make it easier to view the video later,
+              even when your connection is slow or unavailable.
+            </p>
+          </div>
+        </div>
+
+        <div class="large-illustration phone-illustration" aria-hidden="true">
+          <div class="bubble-heart heart-one">♥</div>
+          <div class="bubble-heart heart-two">♥</div>
+          <div class="bubble-heart heart-three">♥</div>
+          <div class="phone-shell">
+            <div class="phone-screen"></div>
+            <div class="phone-person">
+              <span class="face">⌣</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPONSIBLE USE -->
+    <section class="content-section split-visual-section">
+      <div class="section-container two-column-feature reverse-on-mobile">
+        <div class="large-illustration celebration-illustration" aria-hidden="true">
+          <div class="celebration-circle">
+            <div class="person purple-person"><span class="face">⌣</span></div>
+            <span class="floating-like like-a">♥</span>
+            <span class="floating-like like-b">♥</span>
+            <span class="spark spark-a">✦</span>
+            <span class="spark spark-b">✦</span>
+          </div>
+        </div>
+
+        <div class="feature-copy">
+          <h3>Keep Your Favourite Public Clips Organised</h3>
+          <p>
+            A saved copy can help you revisit a tutorial, study a demonstration, or
+            keep a reference video close at hand.
+          </p>
+
+          <div class="inline-note">
+            <div class="mini-character cyan-character" aria-hidden="true">
+              <span class="face">⌣</span>
+            </div>
+            <p>
+              Only save content that is public and that you are legally allowed to
+              download. Always credit the creator when sharing permitted material.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL USE -->
+    <section class="content-section">
+      <div class="section-container two-column-feature">
+        <div class="feature-copy">
+          <h3>Use Downloads for Personal Viewing</h3>
+          <p>
+            Downloaded clips can be helpful for offline reference, presentations
+            where you have permission, or simply keeping a favourite public video
+            available on your own device.
+          </p>
+
+          <div class="inline-note">
+            <div class="mini-character purple-character" aria-hidden="true">
+              <span class="face">⌣</span>
+            </div>
+            <p>
+              Avoid re-uploading someone else’s work, removing attribution, or
+              using a creator’s content commercially without clear permission.
+            </p>
+          </div>
+        </div>
+
+        <div class="large-illustration net-illustration" aria-hidden="true">
+          <div class="aqua-circle">
+            <div class="aqua-person"><span class="face">⌣</span></div>
+            <div class="net-stick"></div>
+            <div class="net-head"></div>
+          </div>
+          <span class="round-like like-one">♥</span>
+          <span class="round-like like-two">♥</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUALITY -->
+    <section class="content-section quality-section">
+      <div class="section-container">
+        <h2 class="center-title">Save TikTok Videos in the Best Available Quality</h2>
+
+        <p class="center-copy wide-copy">
+          The downloaded file can only be as clear as the original video supplied
+          by the source or approved download service.
+        </p>
+
+        <article class="rounded-info-card section-gap-small">
+          <div class="mini-character purple-character" aria-hidden="true">
+            <span class="face">⌣</span>
+          </div>
+
+          <div>
+            <p>
+              A properly connected backend should fetch the available media safely
+              and return a standard file such as MP4 without lowering the quality
+              unnecessarily.
+            </p>
+          </div>
+
+          <div>
+            <p>
+              The exact resolution and audio options depend on the original post and
+              the provider used by your backend. The front-end alone cannot create a
+              working download file.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHY RESTRICTIONS -->
+    <section class="content-section">
+      <div class="section-container">
+        <h2 class="center-title">Why Doesn’t TikTok Allow Every Video to Be Downloaded?</h2>
+        <p class="center-copy">Creators need control over how their content is used.</p>
+
+        <div class="two-column-feature section-gap-small">
+          <div class="large-illustration people-illustration" aria-hidden="true">
+            <div class="people-circle small-person-circle">
+              <div class="person purple-person"><span class="face">⌣</span></div>
+            </div>
+            <div class="people-circle big-person-circle">
+              <div class="person purple-person"><span class="face">⌣</span></div>
+            </div>
+            <span class="floating-like like-a">♥</span>
+            <span class="floating-like like-b">♥</span>
+          </div>
+
+          <div class="feature-copy">
+            <p>
+              Download limits can protect creators, reduce misuse, and help the
+              platform manage legal and technical responsibilities.
+            </p>
+
+            <div class="inline-note">
+              <div class="mini-character cyan-character" aria-hidden="true">
+                <span class="face">⌣</span>
+              </div>
+              <p>
+                That is why this page should only be connected to a compliant
+                backend service and should never be used to bypass private-account
+                protections.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHTS -->
+    <section class="content-section rights-section">
+      <div class="section-container two-column-feature">
+        <div class="feature-copy">
+          <h3>Respect Copyright and Creator Rights</h3>
+          <p>
+            Downloading a public video does not automatically give you permission to
+            repost, edit, sell, or use it in advertising.
+          </p>
+        </div>
+
+        <div class="large-illustration magnet-illustration" aria-hidden="true">
+          <div class="aqua-circle">
+            <div class="aqua-person"><span class="face">⌣</span></div>
+            <div class="magnet"></div>
+            <span class="magnet-heart mh-one">♥</span>
+            <span class="magnet-heart mh-two">♥</span>
+            <span class="magnet-heart mh-three">♥</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAR -->
+    <section class="content-section">
+      <div class="section-container two-column-feature reverse-on-mobile">
+        <div class="large-illustration star-illustration" aria-hidden="true">
+          <div class="big-star">★</div>
+          <div class="small-star">★</div>
+        </div>
+
+        <div class="feature-copy">
+          <h3>Download Responsibly</h3>
+          <p>
+            Keep downloaded videos for personal viewing unless the creator has
+            clearly allowed another use.
+          </p>
+
+          <div class="inline-note">
+            <div class="mini-character gold-character" aria-hidden="true">
+              <span class="crown">♛</span>
+              <span class="face">⌣</span>
+            </div>
+            <p>
+              The safest approach is to ask the creator before reposting or using
+              their video outside TikTok.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="content-section">
+      <div class="section-container two-column-feature">
+        <div class="feature-copy">
+          <p>
+            NKXUS makes the page easy to use, but responsibility remains with the
+            person downloading the content. Follow local laws, platform rules, and
+            the creator’s instructions.
+          </p>
+
+          <div class="inline-note">
+            <div class="mini-character cyan-character" aria-hidden="true">
+              <span class="face">⌣</span>
+            </div>
+            <p>
+              Never enter your TikTok password into a third-party downloader. This
+              page only asks for a public post URL.
+            </p>
+          </div>
+        </div>
+
+        <div class="large-illustration community-illustration" aria-hidden="true">
+          <div class="community-person left-person"><span class="face">⌣</span></div>
+          <div class="community-person center-person"><span class="face">⌣</span></div>
+          <div class="community-person right-person"><span class="face">⌣</span></div>
+          <div class="community-arrow">↑</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO USE -->
+    <section class="content-section steps-section">
+      <div class="section-container">
+        <h2 class="center-title">How To Use NKXUS’s TikTok Video Download Tool</h2>
+
+        <p class="center-copy wide-copy">
+          Saving a permitted public TikTok video can take only a few simple steps.
+        </p>
+
+        <div class="steps-grid">
+          <article class="step-card step-green">
+            <span class="step-number">1</span>
+            <h3>Copy the public TikTok video URL.</h3>
+            <p>
+              Open the video, tap the share option, and choose “Copy link”.
+            </p>
+            <div class="step-decoration share-decoration" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </article>
+
+          <article class="step-card step-blue">
+            <span class="step-number">2</span>
+            <h3>Paste the link into the box at the top.</h3>
+            <p>
+              Make sure the URL is complete and the post is publicly available.
+            </p>
+            <div class="step-decoration disc-decoration" aria-hidden="true"></div>
+          </article>
+
+          <article class="step-card step-purple">
+            <span class="step-number">3</span>
+            <h3>Choose an available download option.</h3>
+            <p>
+              Your approved backend can return MP4, audio, or other supported
+              options.
+            </p>
+            <div class="step-decoration download-decoration" aria-hidden="true">⌄</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="content-section faq-section">
+      <div class="section-container">
+        <h2 class="center-title">Frequently Asked Questions</h2>
+
+        <div class="faq-top-illustration" aria-hidden="true">
+          <div class="community-person left-person"><span class="face">⌣</span></div>
+          <div class="community-person center-person"><span class="face">⌣</span></div>
+          <div class="community-person right-person"><span class="face">⌣</span></div>
+          <div class="community-arrow">↑</div>
+        </div>
+
+        <div class="faq-panel">
+          <article class="faq-card open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <span>Does it cost extra to use the downloader?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                The page itself can be offered free of charge. Any server-side API
+                or third-party service you connect may have its own costs.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-card open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <span>Do I need a TikTok account?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                No login should be required for a public URL. Private posts and
+                restricted content should not be downloadable through this page.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-card open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <span>Will the creator know that I downloaded the video?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                That depends on TikTok and the connected service. Do not assume a
+                download is anonymous, and always respect the creator’s rights.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-card open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <span>Which devices can use this page?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                The responsive interface works on modern phones, tablets, laptops,
+                and desktop browsers.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-card open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <span>Is the page safe?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                The front-end does not request passwords. Your actual safety depends
+                on the backend API you connect, so use only a trusted and compliant
+                service.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-card open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <span>What will the download quality be?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Quality depends on the original upload and what your backend service
+                makes available.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/nkxus.js"></script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("downloadForm");
+  const input = document.getElementById("tiktokUrl");
+  const message = document.getElementById("formMessage");
+
+  function isTikTokUrl(value) {
+    try {
+      const url = new URL(value);
+      const host = url.hostname.replace(/^www\./, "").toLowerCase();
+
+      return (
+        host === "tiktok.com" ||
+        host.endsWith(".tiktok.com") ||
+        host === "vm.tiktok.com" ||
+        host === "vt.tiktok.com"
+      );
+    } catch (error) {
+      return false;
+    }
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const value = input.value.trim();
+    message.classList.remove("success");
+
+    if (!value) {
+      message.textContent = "Please paste a TikTok video URL.";
+      input.focus();
+      return;
+    }
+
+    if (!isTikTokUrl(value)) {
+      message.textContent = "Please enter a valid TikTok URL.";
+      input.focus();
+      return;
+    }
+
+    message.classList.add("success");
+    message.textContent =
+      "URL accepted. Connect this form to your approved backend API to start the real download.";
+
+    /*
+      BACKEND CONNECTION EXAMPLE:
+
+      fetch("https://your-api-domain.com/api/tiktok/download", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({ url: value })
+      })
+        .then(response => {
+          if (!response.ok) {
+            throw new Error("Download request failed.");
+          }
+
+          return response.json();
+        })
+        .then(data => {
+          window.location.href = data.download_url;
+        })
+        .catch(error => {
+          message.classList.remove("success");
+          message.textContent = error.message;
+        });
+    */
+  });
+
+  document.querySelectorAll(".faq-question").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const card = button.closest(".faq-card");
+      const icon = button.querySelector(".faq-icon");
+      const isOpen = card.classList.toggle("open");
+
+      button.setAttribute("aria-expanded", String(isOpen));
+      icon.textContent = isOpen ? "−" : "+";
+    });
+  });
+
+  const backToTopButton = document.getElementById("backToTop");
+
+  if (backToTopButton) {
+    backToTopButton.addEventListener("click", function () {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  }
+
+});
+
+
+  </script>
+</body>
+</html>

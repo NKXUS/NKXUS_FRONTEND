@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>NKXUS | Facebook Video Downloader</title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <style>
+    /* Responsive Hero & Input Card Section Layout Styles */
+    .fb-hero-card {
+      background-color: #01b5b2; 
+      border-radius: 20px; 
+      padding: 40px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      gap: 30px; 
+      margin-top: 40px;
+    }
+    .fb-hero-text {
+      flex: 1; 
+      text-align: left;
+    }
+    .fb-hero-text h2 {
+      color: #ffffff; 
+      font-size: 2.2rem; 
+      margin: 0 0 15px 0; 
+      font-weight: 700; 
+      border: none; 
+      padding: 0;
+    }
+    .fb-hero-text p {
+      color: #f5eae0; 
+      font-size: 1rem; 
+      line-height: 1.6; 
+      margin: 0; 
+      max-width: 480px;
+    }
+    .fb-hero-form {
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 15px; 
+      width: 100%; 
+      max-width: 450px; 
+      background: transparent; 
+      border: none; 
+      padding: 0; 
+      box-shadow: none;
+    }
+    .fb-hero-input {
+      width: 100%; 
+      padding: 16px 20px; 
+      border: 1px solid #ffffff; 
+      border-radius: 8px; 
+      font-size: 0.95rem; 
+      background-color: #ffffff; 
+      color: #222222; 
+      box-sizing: border-box; 
+      font-family: inherit;
+    }
+    .fb-hero-btn {
+      width: 100%; 
+      padding: 16px; 
+      background-color: #ffffff; 
+      color: #01b5b2; 
+      border: none; 
+      border-radius: 8px; 
+      font-weight: 700; 
+      font-size: 1rem; 
+      cursor: pointer; 
+      transition: background-color 0.2s ease; 
+      font-family: inherit; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    /* Premium Features Grid Layout */
+    .features-section {
+      margin: 60px 0;
+      text-align: center;
+    }
+    .features-section h3 {
+      font-size: 1.8rem;
+      color: #222222;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+    .features-section .subtitle {
+      color: #666666;
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid #ebebeb;
+      border-radius: 12px;
+      padding: 35px 25px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+      transition: transform 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+    }
+    .feature-icon-wrapper {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background-color: #fafafa;
+      border: 1px solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #01b5b2;
+      margin-bottom: 20px;
+    }
+    .feature-card h4 {
+      font-size: 1.25rem;
+      color: #222222;
+      margin: 0 0 12px 0;
+      font-weight: 600;
+    }
+    .feature-card p {
+      color: #555555;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Accordion Dropdown FAQ Section Styles */
+    .faq-wrapper {
+      margin: 60px 0 80px 0;
+    }
+    .faq-wrapper h3 {
+      font-size: 1.8rem;
+      color: #222222;
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+    .faq-container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .accordion-item {
+      background: #ffffff;
+      border: 1px solid #ebebeb;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+    .accordion-input {
+      display: none;
+    }
+    .accordion-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #222222;
+      cursor: pointer;
+      user-select: none;
+      margin: 0;
+    }
+    .accordion-label::after {
+      content: '▼';
+      font-size: 0.75rem;
+      color: #01b5b2;
+      transition: transform 0.2s ease;
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out;
+      background-color: #fafafa;
+    }
+    .accordion-content p {
+      margin: 0;
+      padding: 20px 24px;
+      color: #555555;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      border-top: 1px solid #f0f0f0;
+    }
+    .accordion-input:checked ~ .accordion-content {
+      max-height: 250px;
+    }
+    .accordion-input:checked ~ .accordion-label::after {
+      transform: rotate(180deg);
+    }
+
+    /* MOBILE METRICS SYSTEM BREAKPOINTS (@media rules) */
+    @media (max-width: 768px) {
+      .fb-hero-card {
+        flex-direction: column;
+        padding: 30px 20px;
+        text-align: center;
+        gap: 25px;
+      }
+      .fb-hero-text {
+        text-align: center;
+      }
+      .fb-hero-text h2 {
+        font-size: 1.8rem;
+      }
+      .fb-hero-text p {
+        margin: 0 auto;
+      }
+      .fb-hero-form {
+        max-width: 100%;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .feature-card {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+ </head>
+ <body>
+
+  <section class="page-hero">
+   <h1>Facebook Video Downloader</h1>
+   <p>Explore NKXUS services and tools designed to support your social media growth journey.</p>
+  </section>
+
+  <main class="container">
+   <!-- EXCLUSIVELY RESPONSIVE CLEAN HERO INPUT CARD (Ref: image_b03083) -->
+   <section class="fb-hero-card">
+    <div class="fb-hero-text">
+     <h2>Facebook Video Downloader</h2>
+     <p>Paste your favorite Facebook content URL link below to instantly capture and compile video assets directly to your default local machine catalog folders safely.</p>
+    </div>
+    <form class="fb-hero-form" onsubmit="event.preventDefault();">
+     <input class="fb-hero-input" placeholder="Paste video URL Facebook"/>
+     <button class="fb-hero-btn">Download</button>
+    </form>
+   </section>
+
+   <!-- THREE COLUMN VALUE PROPOSITION FEATURES SECTION -->
+   <section class="features-section">
+     <h3>Why you should use Facebook Downloader NKXUS</h3>
+     <p class="subtitle">NKXUS is a highly optimized tool ecosystem designed to help you extract high-quality Facebook video content up to Full HD, 2K, and 4K resolutions smoothly with no tracking dependencies.</p>
+     
+     <div class="features-grid">
+       <div class="feature-card">
+         <div class="feature-icon-wrapper">🏅</div>
+         <h4>Highest Quality</h4>
+         <p>Our extraction interface reads raw stream values directly, meaning you download FULL HD, 2K, and 4K video streams absolute with clear high-bitrate source sound properties preserved intact.</p>
+       </div>
+       <div class="feature-card">
+         <div class="feature-icon-wrapper">⏱️</div>
+         <h4>Easy &amp; Fast</h4>
+         <p>Completely compatible with any personal device environment (mobile browsers, PC workstation layouts, or tablet screen arrays). No registration steps or application setups are ever needed.</p>
+       </div>
+       <div class="feature-card">
+         <div class="feature-icon-wrapper">💎</div>
+         <h4>Always Free</h4>
+         <p>Our utility services run completely unthrottled with unlimited queue counts. We maintain premium high-speed mirrors to seamlessly match and handle processing requests instantly.</p>
+       </div>
+     </div>
+   </section>
+
+   <!-- ACCORDION INTERACTIVE DROP-DOWN FAQ SECTION -->
+   <section class="faq-wrapper">
+     <h3>Frequently Asked Questions</h3>
+     <div class="faq-container">
+       <div class="accordion-item">
+         <input type="checkbox" id="vfaq1" class="accordion-input">
+         <label for="vfaq1" class="accordion-label">Why use NKXUS to download Facebook videos?</label>
+         <div class="accordion-content">
+           <p>NKXUS offers an optimized web execution layer that processes multimedia transfers with zero structural lag. Unlike general tools that downgrade your files, we offer straightforward cloud mapping for high-definition streaming outputs without hidden subscriptions.</p>
+         </div>
+       </div>
+       <div class="accordion-item">
+         <input type="checkbox" id="vfaq2" class="accordion-input">
+         <label for="vfaq2" class="accordion-label">How to download Facebook videos to your computer?</label>
+         <div class="accordion-content">
+           <p>Simply copy the link location from your browser task block, insert it inside our core engine paste input form, and hit the clean Download trigger. Your system will download and write the video file right into your workspace folder within seconds.</p>
+         </div>
+       </div>
+       <div class="accordion-item">
+         <input type="checkbox" id="vfaq3" class="accordion-input">
+         <label for="vfaq3" class="accordion-label">How to download Facebook videos to Android?</label>
+         <div class="accordion-content">
+           <p>Launch your mobile browser engine (Chrome, Firefox, or Opera) and navigate directly to our link page. Insert your target post source into the input form and select your output format. Files save cleanly into your standard Android file downloads or local file explorer storage app.</p>
+         </div>
+       </div>
+       <div class="accordion-item">
+         <input type="checkbox" id="vfaq4" class="accordion-input">
+         <label for="vfaq4" class="accordion-label">How to download 4K Facebook Videos?</label>
+         <div class="accordion-content">
+           <p>If the original owner uploaded the video stream file tracking under absolute 4K high-definition matrices, our link scanner will automatically extract and present the highest crisp ultra-HD configurations for select download immediately.</p>
+         </div>
+       </div>
+       <div class="accordion-item">
+         <input type="checkbox" id="vfaq5" class="accordion-input">
+         <label for="vfaq5" class="accordion-label">How to download Facebook videos to your iPhone (iOS)?</label>
+         <div class="accordion-content">
+           <p>For iOS 13 and above, open Safari, insert the video share URL path block directly into our form container, and save it. Files write smoothly into your iOS internal Files dashboard application system directory maps automatically.</p>
+         </div>
+       </div>
+     </div>
+   </section>
+  </main>
+  <script src="js/script.js"></script>
+   <script src="js/nkxus.js"></script>
+</body>
+</html>

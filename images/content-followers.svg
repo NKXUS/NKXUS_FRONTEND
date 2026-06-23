@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500">
+  <rect width="600" height="500" rx="44" fill="#f6efe4"/>
+  <circle cx="110" cy="95" r="28" fill="#9b763b" opacity="0.16"/>
+  <circle cx="505" cy="85" r="42" fill="#9b763b" opacity="0.14"/>
+  <circle cx="520" cy="405" r="32" fill="#9b763b" opacity="0.18"/>
+  <path d="M120 250 C170 180 260 190 300 120 C345 45 450 65 480 160 C520 250 430 330 320 310 C230 295 170 335 120 250 Z" fill="#9b763b" opacity="0.22"/>
+  <circle cx="300" cy="250" r="118" fill="#ffffff" opacity="0.95"/>
+  <text x="170" y="285" text-anchor="middle" font-size="48">👥</text><text x="290" y="285" text-anchor="middle" font-size="48">📈</text><text x="410" y="285" text-anchor="middle" font-size="48">♡</text>
+  <text x="300" y="448" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800" fill="#242424">Followers Growth</text>
+</svg>

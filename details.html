@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NKXUS Checkout</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/details.css">
+</head>
+<body>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastText">Success</span>
+  </div>
+
+  <header class="checkout-header">
+    <div class="header-left">
+      <button class="back-button" id="backButton" type="button" aria-label="Go back">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div class="header-divider"></div>
+
+      <a href="index.html" class="brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-link"></i>
+        </div>
+        <span>NKXUS</span>
+      </a>
+    </div>
+
+    <div class="secure-checkout">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Secure checkout</span>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+
+    <section class="progress-wrapper">
+      <div class="progress-step active" data-progress="1">
+        <span class="progress-number">1</span>
+        <span class="progress-label">Details</span>
+      </div>
+
+      <i class="fa-solid fa-chevron-right progress-arrow"></i>
+
+      <div class="progress-step" data-progress="2">
+        <span class="progress-number">2</span>
+        <span class="progress-label">Selection</span>
+      </div>
+
+      <i class="fa-solid fa-chevron-right progress-arrow"></i>
+
+      <div class="progress-step" data-progress="3">
+        <span class="progress-number">3</span>
+        <span class="progress-label">Checkout</span>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="checkout-step active" id="detailsStep">
+      <div class="step-grid">
+
+        <div class="main-column">
+          <div class="checkout-card details-card">
+            <h1>Get started</h1>
+
+            <div class="live-users">
+              <span class="live-dot"></span>
+              <strong id="liveUserCount">508</strong>
+              <span>live users on checkout</span>
+            </div>
+
+            <form id="detailsForm" novalidate>
+              <div class="input-group">
+                <label for="instagramUsername">Instagram username</label>
+
+                <div class="input-box">
+                  <div class="input-icon instagram-icon">
+                    <i class="fa-brands fa-instagram"></i>
+                  </div>
+
+                  <input
+                    type="text"
+                    id="instagramUsername"
+                    placeholder="Enter Instagram username"
+                    autocomplete="off"
+                  >
+                </div>
+
+                <small class="error-message" id="instagramError"></small>
+              </div>
+
+              <div class="input-group">
+                <label for="emailAddress">Email address</label>
+
+                <div class="input-box">
+                  <div class="input-icon">
+                    <i class="fa-regular fa-envelope"></i>
+                  </div>
+
+                  <input
+                    type="email"
+                    id="emailAddress"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                  >
+                </div>
+
+                <small class="error-message" id="emailError"></small>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="promotions" checked>
+                <span class="custom-checkbox">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span>Send me special promotions and discounts</span>
+              </label>
+
+              <button type="submit" class="primary-button">Continue</button>
+
+              <div class="security-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>No password required. Your account stays secure.</span>
+              </div>
+            </form>
+          </div>
+
+          <div class="review-badge">
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <strong>4.8</strong>
+            <span>12,743 reviews</span>
+          </div>
+        </div>
+
+        <aside class="summary-column">
+          <div class="offer-card recommended-offer">
+            <span class="offer-title">Recommended bundle</span>
+            <span class="offer-subtitle">Most chosen combo</span>
+
+            <div class="bundle-items">
+              <div class="bundle-circle">
+                <strong>250</strong>
+                <small>Premium Likes</small>
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+
+              <div class="bundle-circle">
+                <strong>2.5K</strong>
+                <small>Premium Views</small>
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+
+              <div class="bundle-circle">
+                <strong>10</strong>
+                <small>Comments</small>
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+            </div>
+
+            <strong class="offer-price">$47.45</strong>
+
+            <button class="small-dark-button" id="addBundleButton" type="button">
+              <i class="fa-solid fa-plus"></i>
+              Add bundle
+            </button>
+          </div>
+
+          <div class="checkout-card order-summary-card">
+            <div class="unlock-banner">
+              <div class="discount-circle">
+                <i class="fa-solid fa-percent"></i>
+              </div>
+
+              <div>
+                <strong>Unlock bundle savings</strong>
+                <span>Add more & save up to 25%</span>
+              </div>
+
+              <button type="button" id="unlockButton" aria-label="Add offer">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+
+            <div id="detailsSummaryItems"></div>
+
+            <button type="button" class="clear-addons" id="clearAddonsButton">
+              Clear add-ons
+            </button>
+
+            <div class="summary-price-row">
+              <span>Subtotal</span>
+              <strong id="detailsSubtotal">$34.96</strong>
+            </div>
+
+            <div class="summary-price-row total-row">
+              <span>Total</span>
+              <strong><small>USD</small><span id="detailsTotal">$34.96</span></strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="checkout-step" id="selectionStep">
+      <div class="step-grid selection-grid">
+
+        <div class="main-column">
+          <div class="checkout-card account-selection-card">
+            <div class="account-header">
+              <div class="account-header-left">
+                <div class="profile-picture">
+                  <span>IG</span>
+                  <div class="profile-platform-icon">
+                    <i class="fa-brands fa-instagram"></i>
+                  </div>
+                </div>
+
+                <div class="account-heading">
+                  <strong>Instagram</strong>
+                  <div>
+                    <span id="selectionInstagramUsername">@instagram_user</span>
+                    <span class="separator-dot">•</span>
+                    <span>Select posts</span>
+                  </div>
+                </div>
+              </div>
+
+              <i class="fa-solid fa-chevron-up toggle-arrow"></i>
+            </div>
+
+            <div class="account-posts-panel open" id="instagramPostsPanel">
+              <h3>Select posts to boost</h3>
+
+              <div class="selection-status">
+                <div class="selected-count">
+                  <span id="instagramSelectedCount">0</span>
+                  SELECTED
+                </div>
+              </div>
+
+              <div class="post-grid" id="postGrid">
+                <button type="button" class="post-card" data-post="1">
+                  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80" alt="Nature post">
+                  <span class="post-selected-badge"><i class="fa-solid fa-check"></i> Selected</span>
+                </button>
+
+                <button type="button" class="post-card" data-post="2">
+                  <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=500&q=80" alt="Mountain post">
+                  <span class="post-selected-badge"><i class="fa-solid fa-check"></i> Selected</span>
+                </button>
+
+                <button type="button" class="post-card" data-post="3">
+                  <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=500&q=80" alt="Landscape post">
+                  <span class="post-selected-badge"><i class="fa-solid fa-check"></i> Selected</span>
+                </button>
+
+                <button type="button" class="post-card" data-post="4">
+                  <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=500&q=80" alt="Forest post">
+                  <span class="post-selected-badge"><i class="fa-solid fa-check"></i> Selected</span>
+                </button>
+              </div>
+
+              <button class="load-more-button" id="loadMorePostsButton" type="button">
+                Load more posts
+              </button>
+
+              <p class="selection-message" id="selectionMessage"></p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary-column">
+          <div class="selected-accounts-card">
+            <div class="mini-profile-images">
+              <div class="mini-avatar instagram-mini">IG</div>
+            </div>
+
+            <div>
+              <strong>1 account</strong>
+              <span id="selectedAccountsNames">@instagram_user</span>
+            </div>
+          </div>
+
+          <div class="next-step-card">
+            <div class="next-step-icon">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+            <div>
+              <span>NEXT STEP</span>
+              <strong>Select Instagram posts</strong>
+            </div>
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+
+          <div class="checkout-card compact-summary-card">
+            <div id="selectionSummaryItems"></div>
+
+            <div class="summary-price-row">
+              <span>Subtotal</span>
+              <strong id="selectionSubtotal">$34.96</strong>
+            </div>
+
+            <div class="summary-price-row total-row">
+              <span>Total</span>
+              <strong><small>USD</small><span id="selectionTotal">$34.96</span></strong>
+            </div>
+          </div>
+
+          <button type="button" class="primary-button selection-continue" id="continuePaymentButton">
+            Continue to Checkout
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="checkout-step" id="paymentStep">
+      <div class="step-grid payment-grid">
+
+        <div class="main-column">
+          <div class="checkout-card payment-card">
+            <h1>Review & Pay</h1>
+
+            <button type="button" class="apple-pay-button" id="applePayButton">
+              <i class="fa-brands fa-apple"></i>
+              Pay
+            </button>
+
+            <div class="payment-divider">
+              <span></span>
+              <p>Or pay another way</p>
+              <span></span>
+            </div>
+
+            <div class="payment-tabs">
+              <button type="button" class="payment-tab active" data-payment-tab="card">
+                <i class="fa-solid fa-credit-card"></i>
+                Card
+              </button>
+
+              <button type="button" class="payment-tab" data-payment-tab="crypto">
+                <i class="fa-brands fa-bitcoin"></i>
+                Crypto
+              </button>
+            </div>
+
+            <form id="cardPaymentForm" class="payment-method-panel active" novalidate>
+              <div class="payment-input-group">
+                <label for="cardholderName">
+                  <i class="fa-solid fa-lock"></i>
+                  Cardholder name
+                </label>
+                <input type="text" id="cardholderName" placeholder="John Doe" autocomplete="cc-name">
+                <small class="error-message" id="cardholderError"></small>
+              </div>
+
+              <div class="payment-input-group">
+                <label for="cardNumber">
+                  <i class="fa-solid fa-lock"></i>
+                  Card number
+                </label>
+
+                <div class="card-number-wrapper">
+                  <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric">
+                  <div class="card-brands">
+                    <span>VISA</span>
+                    <span>MC</span>
+                    <span>AMEX</span>
+                  </div>
+                </div>
+
+                <small class="error-message" id="cardNumberError"></small>
+              </div>
+
+              <div class="payment-input-row">
+                <div class="payment-input-group">
+                  <label for="expiryDate">
+                    <i class="fa-solid fa-lock"></i>
+                    Expiry date
+                  </label>
+                  <input type="text" id="expiryDate" placeholder="MM / YY" maxlength="7" inputmode="numeric">
+                  <small class="error-message" id="expiryError"></small>
+                </div>
+
+                <div class="payment-input-group">
+                  <label for="cvv">
+                    <i class="fa-solid fa-lock"></i>
+                    CVV/CVC
+                  </label>
+
+                  <div class="cvv-wrapper">
+                    <input type="password" id="cvv" placeholder="•••" maxlength="4" inputmode="numeric">
+                    <button type="button" id="toggleCvvButton" aria-label="Show CVV">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+
+                  <small class="error-message" id="cvvError"></small>
+                </div>
+              </div>
+
+              <label class="save-card-row">
+                <input type="checkbox" id="saveCard">
+                <span class="custom-checkbox">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <span>Save this card for future purchases</span>
+                <i class="fa-solid fa-circle-question help-icon"></i>
+              </label>
+
+              <button type="submit" class="primary-button payment-submit-button">
+                <i class="fa-solid fa-lock"></i>
+                Pay
+                <span id="paymentButtonAmount">$34.96</span>
+              </button>
+            </form>
+
+            <div class="payment-method-panel crypto-panel" id="cryptoPaymentPanel">
+              <div class="crypto-icon">
+                <i class="fa-brands fa-bitcoin"></i>
+              </div>
+
+              <h2>Pay with cryptocurrency</h2>
+              <p>Select your preferred cryptocurrency and continue.</p>
+
+              <div class="crypto-options">
+                <button type="button" class="crypto-option selected" data-crypto="Bitcoin">
+                  <i class="fa-brands fa-bitcoin"></i>
+                  Bitcoin
+                </button>
+
+                <button type="button" class="crypto-option" data-crypto="Ethereum">
+                  <i class="fa-brands fa-ethereum"></i>
+                  Ethereum
+                </button>
+
+                <button type="button" class="crypto-option" data-crypto="USDT">
+                  <i class="fa-solid fa-dollar-sign"></i>
+                  USDT
+                </button>
+              </div>
+
+              <button type="button" class="primary-button" id="cryptoPayButton">
+                Pay <span id="cryptoPayAmount">$34.96</span>
+              </button>
+            </div>
+
+            <p class="terms-note">
+              By clicking Pay, you agree to our
+              <a href="terms-and-conditions.html">Terms of Service</a>
+              and
+              <a href="privacy-policy.html">Privacy Policy</a>.
+            </p>
+          </div>
+        </div>
+
+        <aside class="summary-column payment-summary-column">
+          <div class="selected-accounts-card">
+            <div class="mini-profile-images">
+              <div class="mini-avatar instagram-mini">IG</div>
+            </div>
+
+            <div>
+              <strong>1 account</strong>
+              <span id="paymentAccountsNames">@instagram_user</span>
+            </div>
+
+            <button type="button" class="change-button" id="changeDetailsButton">Change</button>
+          </div>
+
+          <div class="checkout-card compact-summary-card payment-order-summary">
+            <div id="paymentSummaryItems"></div>
+
+            <div class="summary-price-row">
+              <span>Subtotal</span>
+              <strong id="paymentSubtotal">$34.96</strong>
+            </div>
+
+            <div class="summary-price-row total-row">
+              <span>Total</span>
+              <strong><small>USD</small><span id="paymentTotal">$34.96</span></strong>
+            </div>
+
+            <div class="coupon-header">
+              <span>I have a coupon code</span>
+
+              <label class="toggle-switch">
+                <input type="checkbox" id="couponToggle">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="coupon-form" id="couponForm">
+              <input type="text" id="couponInput" placeholder="Enter coupon code">
+              <button type="button" id="applyCouponButton">Apply</button>
+            </div>
+          </div>
+
+          <div class="exclusive-title">
+            <span></span>
+            EXCLUSIVE OFFERS
+            <span></span>
+          </div>
+
+          <div class="exclusive-offers">
+            <div class="exclusive-offer-card">
+              <span class="exclusive-badge">PREMIUM 2.5X</span>
+              <div class="exclusive-icon"><i class="fa-brands fa-instagram"></i></div>
+              <div class="exclusive-details">
+                <strong>IG likes</strong>
+                <span>1,000 → 2,500 Premium</span>
+              </div>
+              <div class="exclusive-price">
+                <strong>+$48.00</strong>
+                <small>20% OFF</small>
+              </div>
+              <button type="button" class="exclusive-add-button" data-addon-name="Premium Instagram Likes" data-addon-price="48">
+                <i class="fa-solid fa-plus"></i>
+                Add
+              </button>
+            </div>
+
+            <div class="exclusive-offer-card">
+              <span class="exclusive-badge">PREMIUM 2X</span>
+              <div class="exclusive-icon"><i class="fa-brands fa-instagram"></i></div>
+              <div class="exclusive-details">
+                <strong>IG likes</strong>
+                <span>500 → 1,000 Premium</span>
+              </div>
+              <div class="exclusive-price">
+                <strong>+$21.60</strong>
+                <small>20% OFF</small>
+              </div>
+              <button type="button" class="exclusive-add-button" data-addon-name="Instagram Likes Upgrade" data-addon-price="21.60">
+                <i class="fa-solid fa-plus"></i>
+                Add
+              </button>
+            </div>
+
+            <div class="exclusive-offer-card">
+              <span class="exclusive-badge">5X MORE</span>
+              <div class="exclusive-icon"><i class="fa-brands fa-instagram"></i></div>
+              <div class="exclusive-details">
+                <strong>IG views</strong>
+                <span>500 → 2,500</span>
+              </div>
+              <div class="exclusive-price">
+                <strong>+$7.50</strong>
+                <small>25% OFF</small>
+              </div>
+              <button type="button" class="exclusive-add-button" data-addon-name="Instagram Views Upgrade" data-addon-price="7.50">
+                <i class="fa-solid fa-plus"></i>
+                Add
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="successModal">
+    <div class="success-modal">
+      <div class="success-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <h2>Payment successful</h2>
+      <p>Your order has been placed successfully.</p>
+
+      <div class="success-order-details">
+        <div>
+          <span>Order number</span>
+          <strong id="successOrderNumber">#NKX10001</strong>
+        </div>
+
+        <div>
+          <span>Amount paid</span>
+          <strong id="successAmount">$34.96</strong>
+        </div>
+      </div>
+
+      <button type="button" class="primary-button" id="finishButton">Done</button>
+    </div>
+  </div>
+
+  <script src="js/details.js"></script>
+</body>
+</html>

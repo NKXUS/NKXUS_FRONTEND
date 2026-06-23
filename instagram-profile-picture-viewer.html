@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   NKXUS | Instagram Profile Picture Viewer
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <style>
+    /* Styling specifically added for the reference block components */
+    .viewer-instructions {
+      font-family: inherit;
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .viewer-instructions h2 {
+      color: #333333;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .viewer-instructions .section-subtitle {
+      color: #666666;
+      font-size: 1.05rem;
+      max-width: 800px;
+      margin: 0 auto 40px auto;
+      line-height: 1.6;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+    .step-card {
+      border-radius: 16px;
+      padding: 30px;
+      text-align: left;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+    /* Balanced light background tints from reference screen */
+    .step-1 { background-color: #edf7f4; }
+    .step-2 { background-color: #e1f5fe; }
+    .step-3 { background-color: #f3e5f5; }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .step-number {
+      background-color: #01b5b2; /* Custom requested color */
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    .step-header h3 {
+      color: #01b5b2; /* Custom requested color */
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .step-card p {
+      color: #555555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+    .disclaimer-text {
+      color: #666666;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      text-align: center;
+      max-width: 900px;
+      margin: 40px auto 0 auto;
+    }
+  </style>
+ </head>
+ <body>
+
+  <section class="tool-hero">
+   <h1>
+    Instagram Profile Picture Viewer
+   </h1>
+   <p class="lead">
+    This handy tool takes an Insta profile photo and displays it in full size, giving you a clear and realistic view of the picture.
+   </p>
+   <div class="simple-tool-card">
+    <form class="simple-tool">
+     <div>
+      <label>
+       INSTAGRAM USERNAME
+      </label>
+      <input placeholder="doggo_botox" type="text"/>
+     </div>
+     <button class="btn" type="button">
+      Check
+     </button>
+    </form>
+   </div>
+
+   <section class="viewer-instructions">
+     <h2>How To Use NKXUS’s Free Instagram Profile Picture Viewer</h2>
+     <p class="section-subtitle">We’ve made it simple to use our free tool and it’s available to anyone. You don’t have to be a client to take advantage of the picture viewer or any of the other tools available on our website.</p>
+
+     <div class="steps-grid">
+       <div class="step-card step-1">
+         <div class="step-header">
+           <span class="step-number">1</span>
+           <h3>Fill the info</h3>
+         </div>
+         <p>Scroll to the top of this page and find the box that asks for the Instagram username of the user whose profile photo you want to view in full size. Enter the account’s username in the box. (Don’t enter the user’s profile URL or any other information, just their username.)</p>
+       </div>
+
+       <div class="step-card step-2">
+         <div class="step-header">
+           <span class="step-number">2</span>
+           <h3>Check</h3>
+         </div>
+         <p>Click the "Check" button and wait for the tool to do its work; it may take a couple of minutes in some cases.</p>
+       </div>
+
+       <div class="step-card step-3">
+         <div class="step-header">
+           <span class="step-number">3</span>
+           <h3>Enjoy!</h3>
+         </div>
+         <p>When the enlarged image appears, you’ll have the option to zoom out and see it in even more detail, and you’ll also be able to download and save it to your device or computer. You may also be shown other pertinent details about the account, including important account metrics or profile details.</p>
+       </div>
+     </div>
+
+     <p class="disclaimer-text">It couldn’t be easier or more convenient to get a *real* look at your new followers or anyone else on Instagram you want to know more about. We do have to tell you that NKXUS is not affiliated with Instagram in any way and that downloading photos from the app does not make them your property; you are responsible for using them properly and responsibly. With that said – <strong>enjoy our free Instagram profile picture viewer!</strong></p>
+   </section>
+   <div class="tool-extra">
+    <div class="card">
+     <h3>
+      Fast &amp; Simple
+     </h3>
+     <p>
+      Paste the required link or username and continue in a clean, easy-to-use interface.
+     </p>
+    </div>
+    <div class="card">
+     <h3>
+      Privacy Friendly
+     </h3>
+     <p>
+      Designed as a front-end demo page with no real data collection or live processing.
+     </p>
+    </div>
+    <div class="card">
+     <h3>
+      NKXUS Style
+     </h3>
+     <p>
+      Built with the same navbar, cart button, and brand color used across the website.
+     </p>
+    </div>
+   </div>
+  </section>
+  <script src="js/script.js">
+  </script>
+   <script src="js/nkxus.js"></script>
+</body>
+</html>

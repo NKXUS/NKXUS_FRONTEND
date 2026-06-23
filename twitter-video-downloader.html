@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   NKXUS | Twitter Video Downloader
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root{
+      --ink:#303136;
+      --muted:#5d616b;
+      --red:#ff523e;
+      --red-dark:#e94432;
+      --cyan:#d9f9fc;
+      --cyan-2:#8fe4ec;
+      --purple:#c6a0ff;
+      --purple-soft:#eee9ff;
+      --yellow:#ffcc55;
+      --yellow-soft:#fff3d3;
+      --border:#e6e8ed;
+      --footer:#f8f9fd;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;overflow-x:hidden;background:#fff;color:var(--ink);font-family:"Poppins",Arial,sans-serif}
+    button,input{font:inherit}
+    a{text-decoration:none}
+    .page{width:100%;overflow:hidden}
+    .container{width:min(1450px,calc(100% - 48px));margin:auto}
+    .section{padding:88px 0}
+    h1,h2,h3,p{margin-top:0}
+    p{color:var(--muted);font-size:19px;line-height:1.65}
+
+    /* HERO */
+    .hero{min-height:850px;padding:78px 0 70px;text-align:center;border-top:1px solid #eee}
+    .hero h1{margin-bottom:28px;font-size:clamp(44px,4.7vw,82px);font-weight:800;line-height:1.06}
+    .hero-copy{max-width:1320px;margin:0 auto;font-size:27px;line-height:1.55}
+    .download-wrap{width:min(990px,100%);margin:120px auto 0}
+    .notice{width:86%;margin:auto;padding:17px 22px 30px;border-radius:18px 18px 0 0;background:var(--cyan);color:#57747e;font-size:17px;font-weight:600}
+    .download-card{position:relative;z-index:2;margin-top:-12px;padding:66px 92px 68px;border:1px solid var(--border);border-radius:46px;background:#fff;box-shadow:0 16px 42px rgba(33,42,58,.06);text-align:left}
+    .download-card label{display:block;margin-bottom:13px;font-size:17px;font-weight:600;text-transform:uppercase}
+    .download-row{display:grid;grid-template-columns:1fr 375px;gap:30px}
+    .download-row input{width:100%;height:84px;padding:0 26px;border:1px solid #d6dae2;border-radius:10px;outline:0;font-size:18px;font-weight:500;transition:.25s}
+    .download-row input::placeholder{color:#b7bbc5}
+    .download-row input:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,82,62,.12)}
+    .download-row button{height:84px;border:0;border-radius:10px;background:var(--red);color:#fff;cursor:pointer;font-size:24px;font-weight:700;transition:.25s}
+    .download-row button:hover{background:var(--red-dark);box-shadow:0 10px 25px rgba(255,82,62,.25);transform:translateY(-2px)}
+    .form-message{min-height:20px;margin:14px 0 0;font-size:14px}
+    .form-message.error{color:#d83a45}.form-message.success{color:#16985a}
+    .recaptcha{margin-top:32px;font-size:15px;color:#8790a4}
+
+    /* HEADINGS */
+    .center-heading{max-width:1380px;margin:0 auto 62px;text-align:center}
+    .center-heading h2{margin-bottom:25px;font-size:clamp(40px,4vw,66px);font-weight:800;line-height:1.12}
+    .center-heading p{max-width:1300px;margin:auto;font-size:22px;line-height:1.65}
+    .small-heading{max-width:1000px}
+    .small-heading h2{font-size:clamp(35px,3.4vw,52px)}
+    .small-heading p{font-size:16px}
+    .left-heading{margin-bottom:48px;font-size:clamp(48px,5vw,78px);font-weight:800;line-height:1.05}
+    .wide-copy{max-width:1380px;margin:55px auto;text-align:center}
+
+    /* CARDS */
+    .info-card{display:grid;grid-template-columns:130px 1fr 1fr;gap:50px;align-items:center;padding:52px 65px;border:1px solid var(--border);border-radius:32px;background:#fff}
+    .info-card p{margin-bottom:0}
+    .types-card{max-width:1300px;margin:auto}
+
+    /* MINI CHARACTERS */
+    .character{position:relative;display:flex;align-items:center;justify-content:center;width:105px;height:105px;border-radius:50%}
+    .character:before{position:absolute;bottom:0;width:62%;height:72%;border-radius:45px 45px 18px 18px;content:""}
+    .purple{background:var(--purple-soft)}.purple:before{background:var(--purple)}
+    .yellow{background:var(--yellow-soft)}.yellow:before{background:var(--yellow)}
+    .blue{background:#cef8fc}.blue:before{background:var(--cyan-2)}
+    .face{position:relative;z-index:2;margin-top:15px;color:#6548ad;font-size:31px;transform:rotate(180deg)}
+    .yellow .face{color:#9e7520}.blue .face{color:#277f89}
+    .crown{position:absolute;z-index:3;top:4px;color:#ffb822;font-size:27px}
+
+    /* SPLIT SECTIONS */
+    .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:85px;align-items:center;min-height:700px}
+    .split + .split{margin-top:80px}
+    .split.reverse{grid-template-columns:1.1fr .9fr}
+    .split.account{grid-template-columns:.85fr 1.15fr}
+    .split-content{max-width:650px}
+    .split-content>p{margin-bottom:44px}
+    .icon-copy{display:grid;grid-template-columns:130px 1fr;gap:40px;align-items:start}
+    .icon-copy p{margin-bottom:0;font-size:18px}
+    .icon-copy.compact{grid-template-columns:90px 1fr;gap:25px;margin-top:35px}
+    .icon-copy.compact .character{width:78px;height:78px}
+    .icon-copy.compact p{font-size:15px}
+
+    /* PHONE ILLUSTRATION */
+    .illustration-area{display:flex;justify-content:center}
+    .phone-art{position:relative;width:670px;max-width:100%;height:620px}
+    .phone-circle{position:absolute;top:95px;left:50%;width:480px;height:480px;border-radius:50%;background:#ccfafb;transform:translateX(-50%)}
+    .phone{position:absolute;top:125px;left:50%;width:245px;height:440px;border:20px solid #a9f0f5;border-radius:34px;background:#fff;transform:translateX(-50%)}
+    .phone:before{position:absolute;top:-8px;left:50%;width:75px;height:15px;border-radius:0 0 12px 12px;background:#a9f0f5;content:"";transform:translateX(-50%)}
+    .phone-person{position:absolute;bottom:-2px;left:50%;display:flex;align-items:flex-start;justify-content:center;width:150px;height:180px;padding-top:20px;border-radius:80px 80px 15px 15px;background:#98e8ee;color:#49aeb9;font-size:45px;transform:translateX(-50%) rotate(180deg)}
+    .heart-bubble{position:absolute;display:flex;align-items:center;justify-content:center;width:67px;height:58px;border:2px solid #55ced8;border-radius:16px;background:#fff;color:var(--red);font-size:31px}
+    .h1{top:40px;left:125px}.h2{top:65px;right:80px}.h3{top:250px;right:12px}.h4{right:70px;bottom:80px}.h5{bottom:115px;left:45px}.h6{top:290px;left:25px}
+
+    /* LARGE PURPLE */
+    .large-character{position:relative;min-height:580px}
+    .large-circle{position:absolute;top:70px;left:50%;width:420px;height:420px;border-radius:50%;background:#e9e7ff;transform:translateX(-50%)}
+    .large-person{position:absolute;top:220px;left:50%;display:flex;align-items:flex-start;justify-content:center;width:270px;height:295px;padding-top:22px;border-radius:150px 150px 35px 35px;background:var(--purple);color:#6445af;font-size:75px;transform:translateX(-50%) rotate(180deg)}
+    .spark{position:absolute;color:var(--red);font-size:64px}.s1{top:60px;left:20%}.s2{top:150px;right:18%}.s3{top:260px;left:12%}
+
+    /* NET */
+    .net-art{position:relative;min-height:580px}
+    .net-circle{position:absolute;top:70px;left:50%;width:390px;height:390px;border-radius:50%;background:#d5fafc;transform:translateX(-50%)}
+    .net-person{position:absolute;top:175px;left:50%;display:flex;align-items:flex-start;justify-content:center;width:200px;height:285px;padding-top:25px;border-radius:110px 110px 30px 30px;background:#94e3eb;color:#49aeb9;font-size:60px;transform:translateX(-50%) rotate(180deg)}
+    .net-handle{position:absolute;top:85px;left:51%;width:9px;height:340px;border-radius:10px;background:#4caab6;transform:rotate(-18deg)}
+    .net-head{position:absolute;top:54px;left:44%;width:250px;height:95px;border:8px solid #4caab6;border-radius:50%;transform:rotate(8deg)}
+    .float-heart{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--red);color:#fff}
+    .fh1{top:70px;left:20%;width:95px;height:95px;font-size:42px}.fh2{top:135px;left:33%;width:62px;height:62px;font-size:28px}
+
+    /* REASONS */
+    .reason-grid{display:grid;grid-template-columns:1fr 1fr;gap:95px 125px;align-items:center;max-width:1150px;margin:75px auto 0}
+    .reason-text p{font-size:16px}
+    .reason-art{position:relative;min-height:350px}
+    .two-people{position:relative;width:100%;height:340px}
+    .person-circle{position:absolute;top:95px;display:flex;align-items:center;justify-content:center;width:145px;height:145px;border-radius:50%;background:var(--purple);color:#6649ad;font-size:45px;transform:rotate(180deg)}
+    .p1{left:25%}.p2{right:20%;width:185px;height:185px}
+    .reason-heart{position:absolute;top:50px;left:49%;color:var(--red);font-size:58px}
+    .magnet-art{position:relative;height:350px}
+    .magnet-circle{position:absolute;top:35px;left:50%;width:245px;height:245px;border-radius:50%;background:#d6fafc;transform:translateX(-50%)}
+    .magnet{position:absolute;top:80px;left:50%;color:var(--red);font-size:180px;font-weight:800;transform:translateX(-50%)}
+    .mh{position:absolute;color:var(--red);font-size:36px}.mh1{top:80px;right:20%}.mh2{top:140px;right:12%}.mh3{top:200px;right:18%}
+    .star-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:350px}
+    .big-star{color:#fff0c6;font-size:330px;line-height:1}
+    .star-face{position:absolute;color:#b8841e;font-size:70px;transform:rotate(180deg)}
+    .final-row{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;max-width:1150px;margin:120px auto 0}
+    .final-row>div>p{font-size:16px}
+
+    /* STEPS */
+    .how{border-top:1px solid #eee}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:960px;margin:55px auto 0}
+    .step{position:relative;min-height:325px;padding:28px 26px 90px 62px;overflow:hidden;border-radius:17px}
+    .step.green{background:#dcf8e9;color:#00a651}.step.cyan{background:#c7f5fa;color:#278ca0}.step.violet{background:#ae70eb;color:#fff}
+    .step-number{position:absolute;top:19px;left:17px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#34404b;font-size:14px;font-weight:700}
+    .step h3{margin-bottom:18px;font-size:18px;line-height:1.4}.step p{margin-bottom:0;color:inherit;font-size:14px;line-height:1.6}
+    .step-icon{position:absolute;right:-10px;bottom:25px;display:flex;align-items:center;justify-content:center;width:75px;height:75px;border-radius:18px;background:rgba(255,255,255,.82);font-size:32px}
+
+    /* FAQ */
+    .faq-section{padding-bottom:115px;border-top:1px solid #eee}
+    .faq-title{margin-bottom:75px;font-size:clamp(36px,4vw,58px);font-weight:800;text-align:center}
+    .faq-wrap{position:relative;width:min(860px,100%);margin:auto;padding:100px 40px 40px;border-radius:30px;background:#d8f9fc}
+    .faq-top{position:absolute;top:-95px;left:50%;display:flex;align-items:center;justify-content:center;width:220px;height:150px;border-radius:90px 90px 45px 45px;background:#9ce8ef;color:#fff;font-size:95px;font-weight:700;transform:translateX(-50%)}
+    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .faq-item{overflow:hidden;border-radius:18px;background:#fff}
+    .faq-question{display:grid;grid-template-columns:1fr 32px;gap:12px;align-items:start;width:100%;padding:28px;border:0;background:transparent;color:#292b31;cursor:pointer;font-size:17px;font-weight:700;line-height:1.35;text-align:left}
+    .faq-symbol{display:flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50%;background:#e3fbfd;color:#278ca0;font-size:20px;transition:.3s}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease}
+    .faq-answer p{margin:0;padding:0 28px 28px;font-size:13px;line-height:1.65}
+    .faq-item.open .faq-answer{max-height:420px}.faq-item.open .faq-symbol{transform:rotate(45deg)}
+
+    /* CART */
+    .view-cart{position:fixed;z-index:9999;right:55px;bottom:45px;display:flex;gap:14px;align-items:center;min-width:180px;padding:6px 20px 6px 8px;border-radius:40px;background:#000;color:#fff;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+    .cart-count{display:flex;align-items:center;justify-content:center;width:47px;height:32px;border-radius:30px;background:#ff4d2f;color:#fff;font-weight:700}
+
+    @media(max-width:1100px){
+      .section{padding:74px 0}.info-card{grid-template-columns:100px 1fr 1fr;gap:30px;padding:42px 38px}
+      .split,.split.reverse,.split.account{grid-template-columns:1fr 1fr;gap:45px}.phone-art{transform:scale(.82);transform-origin:center}.reason-grid{gap:70px 60px}
+    }
+
+    @media(max-width:850px){
+      .container{width:min(100% - 30px,720px)}.hero{min-height:auto;padding:60px 0 70px}.hero-copy{font-size:18px}.download-wrap{margin-top:70px}.notice{width:92%;font-size:13px}.download-card{padding:38px 25px 42px;border-radius:28px}.download-row{grid-template-columns:1fr}.center-heading h2{font-size:38px}.center-heading p,p{font-size:17px}.info-card{grid-template-columns:1fr;gap:25px;padding:35px 25px;text-align:center}.character{margin:auto}.split,.split.reverse,.split.account{grid-template-columns:1fr;min-height:auto}.split-content{max-width:none}.left-heading{font-size:48px}.icon-copy{grid-template-columns:95px 1fr;gap:25px;text-align:left}.phone-art{height:500px;transform:scale(.72);transform-origin:top center}.large-character,.net-art{min-height:470px;transform:scale(.85);transform-origin:center}.reason-grid{grid-template-columns:1fr;gap:45px}.final-row{grid-template-columns:1fr;gap:40px}.steps{grid-template-columns:1fr;max-width:450px}.step{min-height:240px}.faq-grid{grid-template-columns:1fr}.view-cart{right:20px;bottom:20px;min-width:155px}
+    }
+
+    @media(max-width:600px){
+      
+    }
+
+    @media(max-width:520px){
+      .section{padding:60px 0}.hero h1{font-size:40px}.hero-copy{font-size:16px}.center-heading h2,.small-heading h2{font-size:32px}.left-heading{font-size:39px}.download-card{padding:32px 18px 36px}.download-row input,.download-row button{height:58px;font-size:15px}.icon-copy,.icon-copy.compact{grid-template-columns:1fr;text-align:center}.phone-art{width:650px;margin-left:50%;transform:translateX(-50%) scale(.56);transform-origin:top center}.large-character,.net-art{width:620px;margin-left:50%;transform:translateX(-50%) scale(.62);transform-origin:top center}.faq-wrap{padding:85px 15px 18px}.faq-question{padding:20px;font-size:15px}.faq-answer p{padding:0 20px 22px}.view-cart{min-width:140px;padding-right:14px;font-size:12px}
+    }
+  </style>
+ </head>
+ <body>
+  <div id="header-placeholder">
+  </div>
+  <main class="page">
+   <section class="hero">
+    <div class="container">
+     <h1>
+      Twitter Video Downloader
+     </h1>
+     <p class="hero-copy">
+      NKXUS has created a free tool that lets you download and save any
+          public Twitter video on your computer, phone, or other device, so you
+          can watch it or share it whenever you would like.
+     </p>
+     <div class="download-wrap">
+      <div class="notice">
+       The account you use our free service for must not be private.
+      </div>
+      <form class="download-card" id="twitterVideoForm">
+       <label for="twitterPostUrl">
+        Twitter post URL
+       </label>
+       <div class="download-row">
+        <input id="twitterPostUrl" placeholder="https://twitter.com/username/status/..." required="" type="url"/>
+        <button type="submit">
+         Download
+        </button>
+       </div>
+       <p class="form-message" id="twitterFormMessage">
+       </p>
+      </form>
+     </div>
+     <p class="recaptcha">
+      This site is protected by reCAPTCHA and the Google Privacy Policy and
+          Terms of Service apply.
+     </p>
+    </div>
+   </section>
+   <section class="section">
+    <div class="container">
+     <div class="center-heading">
+      <h2>
+       What Is NKXUS&rsquo;s Free Twitter Video Downloader?
+      </h2>
+      <p>
+       Twitter, now called &ldquo;X,&rdquo; is used by creators, journalists,
+            celebrities, businesses and millions of regular users who post
+            interesting videos every day. The platform, however, does not offer
+            a simple direct-download option for most public videos.
+      </p>
+     </div>
+     <article class="info-card">
+      <div class="character purple">
+       <span class="face">
+        &ssmile;
+       </span>
+      </div>
+      <div>
+       <p>
+        It can be frustrating to find a video you want to watch again and
+              discover that the platform only lets you share it with another
+              account. The video may be educational, entertaining or useful.
+       </p>
+      </div>
+      <div>
+       <p>
+        Social platforms limit direct downloads for technical, copyright
+              and misuse-prevention reasons. NKXUS provides a simple page for
+              processing public Twitter links responsibly.
+       </p>
+      </div>
+     </article>
+     <p class="wide-copy">
+      Our Twitter video downloader lets you process videos posted on public
+          accounts. Enter the public post URL, choose the available media and
+          save it for responsible personal use.
+     </p>
+     <article class="info-card">
+      <div class="character yellow">
+       <span class="crown">
+        ♛
+       </span>
+       <span class="face">
+        &ssmile;
+       </span>
+      </div>
+      <div>
+       <p>
+        Our free tool helps you save public Twitter videos for personal
+              viewing and enjoyment. Download only content that you are allowed
+              to save and use.
+       </p>
+      </div>
+      <div>
+       <p>
+        Keep useful clips on your device, watch them later, share them
+              with permission or use them as inspiration for your own original
+              social media content.
+       </p>
+      </div>
+     </article>
+    </div>
+   </section>
+   <section class="section">
+    <div class="container">
+     <div class="split">
+      <div class="split-content">
+       <h2 class="left-heading">
+        Why Would You
+        <br/>
+        Want to Download
+        <br/>
+        Twitter Videos?
+       </h2>
+       <p>
+        Twitter contains news reports, sports clips, tutorials,
+              interviews, entertainment, travel content, music and many other
+              useful videos.
+       </p>
+       <div class="icon-copy">
+        <div class="character yellow">
+         <span class="crown">
+          ♛
+         </span>
+         <span class="face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Saving a public video can make it easier to watch later, keep a
+                reference, show it to someone who does not use Twitter or build
+                a personal library of useful media.
+        </p>
+       </div>
+      </div>
+      <div class="illustration-area">
+       <div class="phone-art">
+        <div class="phone-circle">
+        </div>
+        <div class="phone">
+         <div class="phone-person">
+          &ssmile;
+         </div>
+        </div>
+        <span class="heart-bubble h1">
+         &hearts;
+        </span>
+        <span class="heart-bubble h2">
+         &hearts;
+        </span>
+        <span class="heart-bubble h3">
+         &hearts;
+        </span>
+        <span class="heart-bubble h4">
+         &hearts;
+        </span>
+        <span class="heart-bubble h5">
+         &hearts;
+        </span>
+        <span class="heart-bubble h6">
+         &hearts;
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="split reverse">
+      <div class="large-character">
+       <div class="large-circle">
+       </div>
+       <div class="large-person">
+        &ssmile;
+       </div>
+       <span class="spark s1">
+        ✦
+       </span>
+       <span class="spark s2">
+        ✦
+       </span>
+       <span class="spark s3">
+        ♡
+       </span>
+      </div>
+      <div class="split-content">
+       <p>
+        Twitter is designed mainly for viewing and sharing content inside
+              the platform. That is not always convenient when you want to keep
+              a useful public video for later viewing.
+       </p>
+       <div class="icon-copy">
+        <div class="character blue">
+         <span class="face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Paste the public Twitter post URL into the downloader at the top
+                of this page. The page validates the link and can then connect
+                to your backend video-processing API.
+        </p>
+       </div>
+      </div>
+     </div>
+     <div class="split account">
+      <div class="split-content">
+       <p>
+        Private posts are not publicly accessible, so videos from
+              restricted accounts cannot normally be processed. Removed or
+              region-blocked posts may also be unavailable.
+       </p>
+       <div class="icon-copy">
+        <div class="character purple">
+         <span class="face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Most public posts should work once a real downloader backend is
+                connected. Always respect privacy, copyrights and the original
+                creator&rsquo;s rights.
+        </p>
+       </div>
+      </div>
+      <div class="net-art">
+       <div class="net-circle">
+       </div>
+       <div class="net-person">
+        &ssmile;
+       </div>
+       <div class="net-handle">
+       </div>
+       <div class="net-head">
+       </div>
+       <span class="float-heart fh1">
+        &hearts;
+       </span>
+       <span class="float-heart fh2">
+        &hearts;
+       </span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="section">
+    <div class="container">
+     <div class="center-heading">
+      <h2>
+       The Types of Videos You Can Download With NKXUS&rsquo;s Twitter Tool
+      </h2>
+      <p>
+       The downloader can process many types of publicly accessible
+            Twitter videos, including short clips, interviews, tutorials, news
+            segments, product videos and entertainment content.
+      </p>
+     </div>
+     <article class="info-card types-card">
+      <div class="character purple">
+       <span class="face">
+        &ssmile;
+       </span>
+      </div>
+      <div>
+       <p>
+        The original video quality depends on what the creator uploaded.
+              A backend downloader should preserve the best available public
+              format and resolution returned by the source.
+       </p>
+      </div>
+      <div>
+       <p>
+        Processing time can depend on video length, size, resolution,
+              internet speed and the number of users accessing the service.
+       </p>
+      </div>
+     </article>
+    </div>
+   </section>
+   <section class="section">
+    <div class="container">
+     <div class="center-heading small-heading">
+      <h2>
+       Why Can&rsquo;t You Download Twitter Videos Directly From the App?
+      </h2>
+      <p>
+       A closer look at some common reasons.
+      </p>
+     </div>
+     <div class="reason-grid">
+      <div class="reason-art">
+       <div class="two-people">
+        <div class="person-circle p1">
+         &ssmile;
+        </div>
+        <div class="person-circle p2">
+         &ssmile;
+        </div>
+        <span class="reason-heart">
+         &hearts;
+        </span>
+       </div>
+      </div>
+      <div class="reason-text">
+       <p>
+        Large social platforms store and stream enormous amounts of
+              media. Supporting direct downloads for every available video can
+              increase bandwidth, server and storage costs.
+       </p>
+       <div class="icon-copy compact">
+        <div class="character blue">
+         <span class="face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Restricting downloads can reduce infrastructure demands and
+                simplify platform management.
+        </p>
+       </div>
+      </div>
+      <div class="reason-text">
+       <p>
+        Videos are normally owned by the people, organizations or
+              creators who made them. Downloading or reusing copyrighted work
+              without permission can create legal problems.
+       </p>
+      </div>
+      <div class="reason-art">
+       <div class="magnet-art">
+        <div class="magnet-circle">
+        </div>
+        <div class="magnet">
+         &cap;
+        </div>
+        <span class="mh mh1">
+         &hearts;
+        </span>
+        <span class="mh mh2">
+         &hearts;
+        </span>
+        <span class="mh mh3">
+         &hearts;
+        </span>
+       </div>
+      </div>
+      <div class="reason-art">
+       <div class="star-art">
+        <span class="big-star">
+         &starf;
+        </span>
+        <span class="star-face">
+         &ssmile;
+        </span>
+       </div>
+      </div>
+      <div class="reason-text">
+       <p>
+        Preventing direct downloads may reduce unauthorized
+              redistribution, impersonation, commercial misuse and situations
+              where a creator&rsquo;s work is used without consent.
+       </p>
+       <div class="icon-copy compact">
+        <div class="character yellow">
+         <span class="crown">
+          ♛
+         </span>
+         <span class="face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Use downloaded videos responsibly and respect creator and
+                copyright rights.
+        </p>
+       </div>
+      </div>
+     </div>
+     <div class="final-row">
+      <div>
+       <p>
+        NKXUS is not a legal advisor. Before downloading, reposting or
+              using any video, make sure your intended use is permitted by the
+              creator, platform rules and applicable law.
+       </p>
+       <div class="icon-copy compact">
+        <div class="character blue">
+         <span class="face">
+          &ssmile;
+         </span>
+        </div>
+        <p>
+         Save public videos only for lawful, responsible and permitted
+                purposes.
+        </p>
+       </div>
+      </div>
+      <div class="large-character">
+       <div class="large-circle">
+       </div>
+       <div class="large-person">
+        &ssmile;
+       </div>
+       <span class="spark s1">
+        ✦
+       </span>
+       <span class="spark s3">
+        ♡
+       </span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="section how">
+    <div class="container">
+     <div class="center-heading small-heading">
+      <h2>
+       How To Use NKXUS&rsquo;s Twitter Video Download Tool
+      </h2>
+      <p>
+       Saving a public Twitter video to your device is simple.
+      </p>
+     </div>
+     <div class="steps">
+      <article class="step green">
+       <span class="step-number">
+        1
+       </span>
+       <h3>
+        Copy the Twitter post URL
+       </h3>
+       <p>
+        Open the post containing the video, use the share option and copy
+              the post link.
+       </p>
+       <div class="step-icon">
+        ➤
+       </div>
+      </article>
+      <article class="step cyan">
+       <span class="step-number">
+        2
+       </span>
+       <h3>
+        Paste the link into the downloader
+       </h3>
+       <p>
+        Return to this page and paste the copied Twitter or X post URL
+              into the box at the top.
+       </p>
+       <div class="step-icon">
+        ◉
+       </div>
+      </article>
+      <article class="step violet">
+       <span class="step-number">
+        3
+       </span>
+       <h3>
+        Select and download the video
+       </h3>
+       <p>
+        Submit the link, select the available video quality and save the
+              file to your phone or computer.
+       </p>
+       <div class="step-icon">
+        ⌄
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="section faq-section">
+    <div class="container">
+     <h2 class="faq-title">
+      Frequently Asked Questions
+     </h2>
+     <div class="faq-wrap">
+      <div class="faq-top">
+       &uarr;
+      </div>
+      <div class="faq-grid">
+       <article class="faq-item">
+        <button class="faq-question" type="button">
+         <span>
+          Is this tool really free to use?
+         </span>
+         <span class="faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="faq-answer">
+         <p>
+          The frontend page is free to use. Once a backend downloader is
+                  connected, you can decide whether to keep all downloads free
+                  or apply usage limits.
+         </p>
+        </div>
+       </article>
+       <article class="faq-item">
+        <button class="faq-question" type="button">
+         <span>
+          Is it safe to download videos with this tool?
+         </span>
+         <span class="faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="faq-answer">
+         <p>
+          The page validates the URL you enter. Your backend should
+                  securely process the public media and avoid unsafe redirects.
+         </p>
+        </div>
+       </article>
+       <article class="faq-item">
+        <button class="faq-question" type="button">
+         <span>
+          What phones will this downloader work with?
+         </span>
+         <span class="faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="faq-answer">
+         <p>
+          The design works on Android phones, iPhones, tablets, laptops
+                  and desktop computers.
+         </p>
+        </div>
+       </article>
+       <article class="faq-item">
+        <button class="faq-question" type="button">
+         <span>
+          Will the person who posted the video know?
+         </span>
+         <span class="faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="faq-answer">
+         <p>
+          This page does not post anything to your account. It only
+                  processes the public URL you provide.
+         </p>
+        </div>
+       </article>
+       <article class="faq-item">
+        <button class="faq-question" type="button">
+         <span>
+          Is downloading Twitter videos legal?
+         </span>
+         <span class="faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="faq-answer">
+         <p>
+          Laws and permissions differ. Download and use videos only
+                  when you have the right or permission to do so.
+         </p>
+        </div>
+       </article>
+       <article class="faq-item">
+        <button class="faq-question" type="button">
+         <span>
+          What quality will the downloaded video have?
+         </span>
+         <span class="faq-symbol">
+          +
+         </span>
+        </button>
+        <div class="faq-answer">
+         <p>
+          The final quality depends on the original upload and the
+                  formats returned by your backend downloader API.
+         </p>
+        </div>
+       </article>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <div id="footer-placeholder">
+  </div>
+  <a class="view-cart" href="cart.html">
+   <span class="cart-count">
+    0
+   </span>
+   <span>
+    View cart
+   </span>
+  </a>
+  <script src="js/nkxus.js">
+  </script>
+  <script>
+   document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("twitterVideoForm");
+      const input = document.getElementById("twitterPostUrl");
+      const message = document.getElementById("twitterFormMessage");
+
+      if (form && input && message) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const value = input.value.trim();
+          message.textContent = "";
+          message.classList.remove("error", "success");
+
+          if (!value) {
+            showMessage("Please enter a Twitter or X post URL.", "error");
+            input.focus();
+            return;
+          }
+
+          if (!isValidTwitterUrl(value)) {
+            showMessage("Please enter a valid twitter.com or x.com post URL.", "error");
+            input.focus();
+            return;
+          }
+
+          showMessage(
+            "Valid Twitter link received. Connect this form to your backend video downloader API.",
+            "success"
+          );
+        });
+      }
+
+      function isValidTwitterUrl(value) {
+        try {
+          const parsedUrl = new URL(value);
+          const hostname = parsedUrl.hostname.replace("www.", "").toLowerCase();
+
+          return (
+            hostname === "twitter.com" ||
+            hostname === "x.com" ||
+            hostname === "mobile.twitter.com" ||
+            hostname === "mobile.x.com"
+          );
+        } catch (error) {
+          return false;
+        }
+      }
+
+      function showMessage(text, type) {
+        message.textContent = text;
+        message.classList.add(type);
+      }
+
+      document.querySelectorAll(".faq-question").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const current = button.closest(".faq-item");
+          const wasOpen = current.classList.contains("open");
+
+          document.querySelectorAll(".faq-item").forEach(function (item) {
+            item.classList.remove("open");
+          });
+
+          if (!wasOpen) {
+            current.classList.add("open");
+          }
+        });
+      });
+
+    });
+  </script>
+ </body>
+</html>

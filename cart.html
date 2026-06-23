@@ -1,0 +1,154 @@
+<!-- CART OVERLAY -->
+<div
+  class="cart-overlay"
+  id="cartOverlay"
+  aria-hidden="true"
+></div>
+
+<!-- RIGHT SIDE CART DRAWER -->
+<aside
+  class="cart-drawer"
+  id="cartDrawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cartDrawerTitle"
+  aria-hidden="true"
+>
+  <!-- TOP BAR -->
+  <div class="cart-topbar">
+    <button
+      type="button"
+      class="cart-close-button"
+      id="closeCartButton"
+      aria-label="Close cart"
+    >
+      ←
+    </button>
+
+    <h2 id="cartDrawerTitle">Your Cart</h2>
+
+    <button
+      type="button"
+      class="clear-cart-button"
+      id="clearCartButton"
+    >
+      Clear
+    </button>
+  </div>
+
+  <!-- CART CONTENT -->
+  <div class="cart-content">
+
+    <!-- EMPTY CART -->
+    <section
+      class="empty-cart show"
+      id="emptyCartSection"
+    >
+      <div class="empty-cart-icon-wrap">
+        <div class="empty-cart-icon">
+          🧺
+        </div>
+      </div>
+
+      <h3>Your cart is empty</h3>
+      <p>Add items to get started</p>
+    </section>
+
+    <!-- ADDED CART ITEMS -->
+    <section
+      class="cart-items"
+      id="addedCartItems"
+      aria-live="polite"
+    ></section>
+
+    <!-- PLATFORM TABS -->
+    <div class="platform-tabs">
+
+      <button
+        type="button"
+        class="platform-tab active"
+        data-platform="instagram"
+      >
+        <span class="platform-tab-icon instagram-tab-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1.2" class="filled-dot"></circle>
+          </svg>
+        </span>
+        <span>Instagram</span>
+      </button>
+
+      <button
+        type="button"
+        class="platform-tab"
+        data-platform="tiktok"
+      >
+        <span class="platform-tab-icon tiktok-tab-icon">♪</span>
+        <span>TikTok</span>
+      </button>
+
+      <button
+        type="button"
+        class="platform-tab"
+        data-platform="youtube"
+      >
+        <span class="platform-tab-icon youtube-tab-icon">
+          <svg viewBox="0 0 24 18" aria-hidden="true">
+            <rect x="1" y="1" width="22" height="16" rx="5"></rect>
+            <path d="M10 6L16 9L10 12V6Z" class="play-shape"></path>
+          </svg>
+        </span>
+        <span>YouTube</span>
+      </button>
+
+      <button
+        type="button"
+        class="platform-tab"
+        data-platform="linkedin"
+      >
+        <span class="platform-tab-icon linkedin-tab-icon">in</span>
+        <span>LinkedIn</span>
+      </button>
+
+      <button
+        type="button"
+        class="platform-tab"
+        data-platform="facebook"
+      >
+        <span class="platform-tab-icon facebook-tab-icon">f</span>
+        <span>Facebook</span>
+      </button>
+
+    </div>
+
+    <!-- SUGGESTIONS -->
+    <section
+      class="shopping-options-wrap"
+      id="serviceSuggestions"
+    ></section>
+  </div>
+
+  <!-- CHECKOUT FOOTER -->
+  <div
+    class="cart-checkout"
+    id="cartDrawerFooter"
+  >
+    <div class="cart-total-row">
+      <div>
+        <span class="total-title">Total</span>
+        <span class="total-items" id="totalItems">0 items</span>
+      </div>
+
+      <strong id="cartTotal">₹0.00</strong>
+    </div>
+
+    <button
+      type="button"
+      class="checkout-button"
+      id="checkoutButton"
+    >
+      Continue to Checkout
+    </button>
+  </div>
+</aside>

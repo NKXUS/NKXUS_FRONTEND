@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>NKXUS | Dashboard</title>
+
+  <!-- Dashboard CSS -->
+  <link
+    rel="stylesheet"
+    href="css/dashboard.css"
+  >
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+</head>
+
+<body>
+
+  <!-- =========================
+       DASHBOARD HEADER
+  ========================== -->
+  <header class="dashboard-header">
+
+    <a
+      href="dashboard.html"
+      class="dashboard-logo"
+    >
+      <span class="dashboard-logo-mark">
+        N
+      </span>
+
+      <span class="dashboard-logo-text">
+        NKXUS
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="mobile-menu-button"
+      id="mobileMenuButton"
+      aria-label="Open navigation"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav
+      class="dashboard-navigation"
+      id="dashboardNavigation"
+    >
+
+      <a
+        href="dashboard.html"
+        class="navigation-item active"
+      >
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <button
+        type="button"
+        class="navigation-item"
+        data-section="ordersSection"
+      >
+        <i class="fa-regular fa-rectangle-list"></i>
+        <span>Orders</span>
+      </button>
+
+      <button
+        type="button"
+        class="navigation-item"
+        id="cardsButton"
+      >
+        <i class="fa-regular fa-credit-card"></i>
+        <span>Cards</span>
+      </button>
+
+      <button
+        type="button"
+        class="navigation-item"
+        id="settingsButton"
+      >
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+      </button>
+
+      <div class="more-navigation">
+
+        <button
+          type="button"
+          class="navigation-item"
+          id="moreButton"
+        >
+          <i class="fa-solid fa-ellipsis"></i>
+          <span>More</span>
+        </button>
+
+        <div
+          class="more-dropdown"
+          id="moreDropdown"
+        >
+          <a href="index.html">
+            <i class="fa-solid fa-globe"></i>
+            Visit website
+          </a>
+
+          <a href="contact.html">
+            <i class="fa-regular fa-envelope"></i>
+            Contact
+          </a>
+
+          <button
+            type="button"
+            id="logoutButton"
+          >
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            Log out
+          </button>
+        </div>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =========================
+       MAIN DASHBOARD
+  ========================== -->
+  <main class="dashboard-main">
+
+    <section class="welcome-section">
+
+      <div>
+        <p class="welcome-label">
+          WELCOME BACK!
+        </p>
+
+        <h1>
+          Grow your social presence
+        </h1>
+
+        <p class="welcome-description">
+          Select a service below to place a new order.
+        </p>
+      </div>
+
+      <div class="welcome-user">
+
+        <div class="user-avatar">
+          <i class="fa-regular fa-user"></i>
+        </div>
+
+        <div>
+          <span class="user-label">
+            Signed in as
+          </span>
+
+          <strong id="dashboardUserName">
+            NKXUS User
+          </strong>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         SERVICE CARDS
+    ========================== -->
+    <section class="platform-grid">
+
+      <!-- Instagram -->
+      <article class="platform-card">
+
+        <div class="platform-heading instagram-heading">
+
+          <div class="platform-title">
+            <i class="fa-brands fa-instagram"></i>
+            <span>Instagram</span>
+          </div>
+
+        </div>
+
+        <div class="platform-links">
+
+          <a href="buy_instagram_likes.html">
+            <span>Instagram Likes</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+          <a href="buy_instagram_views.html">
+            <span>Instagram Views</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+          <a href="buy_instagram_followers.html">
+            <span>Instagram Followers</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+          <a href="buy_instagram_comments.html">
+            <span>Instagram Comments</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- TikTok -->
+      <article class="platform-card">
+
+        <div class="platform-heading tiktok-heading">
+
+          <div class="platform-title">
+            <i class="fa-brands fa-tiktok"></i>
+            <span>TikTok</span>
+          </div>
+
+        </div>
+
+        <div class="platform-links">
+
+          <a href="buy_tiktok_likes.html">
+            <span>TikTok Likes</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+          <a href="buy_tiktok_views.html">
+            <span>TikTok Views</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+          <a href="buy_tiktok_followers.html">
+            <span>TikTok Followers</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+          <a href="tiktok-video-downloader.html">
+            <span>TikTok Downloader</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- YouTube -->
+      <article class="platform-card">
+
+        <div class="platform-heading youtube-heading">
+
+          <div class="platform-title">
+            <i class="fa-brands fa-youtube"></i>
+            <span>YouTube</span>
+          </div>
+
+        </div>
+
+        <div class="platform-links">
+
+          <a href="buy_youtube_likes.html">
+            <span>YouTube Likes</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+          <a href="buy_youtube_Views.html">
+            <span>YouTube Views</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+          <a href="buy_youtube_subscribers.html">
+            <span>YouTube Subscribers</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+          <a href="youtube-views.html">
+            <span>Free YouTube Tools</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- =========================
+         RECENT ORDERS
+    ========================== -->
+    <section
+      class="orders-section"
+      id="ordersSection"
+    >
+
+      <div class="section-title-row">
+
+        <div>
+          <p class="section-label">
+            RECENT ORDERS
+          </p>
+
+          <h2>
+            Your order history
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          class="new-order-button"
+          id="newOrderButton"
+        >
+          <i class="fa-solid fa-plus"></i>
+          New Order
+        </button>
+
+      </div>
+
+
+      <!-- Search and filter -->
+      <div class="order-toolbar">
+
+        <div class="order-search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="search"
+            id="orderSearchInput"
+            placeholder="Search orders..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="filter-wrapper">
+
+          <select
+            id="orderStatusFilter"
+            aria-label="Filter orders by status"
+          >
+            <option value="all">All</option>
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+
+          <i class="fa-solid fa-chevron-down"></i>
+
+        </div>
+
+      </div>
+
+
+      <!-- Order table -->
+      <div class="order-table-wrapper">
+
+        <table class="order-table">
+
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Profile</th>
+              <th>Package</th>
+              <th>Amount</th>
+              <th>Paid With</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="ordersTableBody">
+            <!-- Orders will be added by dashboard.js -->
+          </tbody>
+
+        </table>
+
+        <div
+          class="empty-orders"
+          id="emptyOrders"
+        >
+          <div class="empty-orders-icon">
+            <i class="fa-regular fa-rectangle-list"></i>
+          </div>
+
+          <h3>No orders found</h3>
+
+          <p>
+            Your recent orders will appear here.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       INFORMATION MODAL
+  ========================== -->
+  <div
+    class="dashboard-modal-overlay"
+    id="dashboardModalOverlay"
+  >
+
+    <div class="dashboard-modal">
+
+      <button
+        type="button"
+        class="modal-close-button"
+        id="modalCloseButton"
+        aria-label="Close modal"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-icon" id="modalIcon">
+        <i class="fa-regular fa-credit-card"></i>
+      </div>
+
+      <h2 id="modalTitle">
+        Payment Cards
+      </h2>
+
+      <p id="modalMessage">
+        Your saved payment methods will appear here.
+      </p>
+
+      <button
+        type="button"
+        class="modal-action-button"
+        id="modalActionButton"
+      >
+        Okay
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- Dashboard JavaScript only -->
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>
